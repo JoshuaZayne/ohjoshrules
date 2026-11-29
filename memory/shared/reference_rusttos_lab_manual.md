@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: 030adbe3-54de-4de0-b8e4-959637b22e49
-  modified: 2026-11-27T23:51:00.309Z
+  modified: 2026-11-29T11:54:06.670Z
 ---
 
 Written 2026-11-25 (about 04:50 to 05:45 MST) at the owner's request for an extreme detail explanation of how
@@ -39,7 +39,8 @@ does not mention it yet (would need a branch and commit).
 is ON MAIN at 81356ee8 (tag `main-2026-11-27-be`, round be, landed 16:46 MST together with the chart's link to
 pulled copies, `agent/pulled-quotes-chart`). Commits 04b13605 (A1 to A3) and 40b1f854 (A4 excursion table, A5
 `labelled_frame.rs`, A6 `bar_readings.rs`, A7 `rusttos-levels explore` plus `--rows-out` Parquet export).
-Main was NOT pushed (owner asked for the merge only; 6 commits ahead of origin when written). Round be was
+Main and the tag were PUSHED to GitHub 2026-11-29 04:49 MST (owner: phases may go to main, commits should push).
+The build list page now opens with a "Where we are" section (phase A 7 of 7, B to G not started, checked 2026-11-29). Round be was
 run by hand (clippy, check-all, sharded-test --workspace --big) because `rusttos_round` takes EVERY finished
 `agent/*` branch and cannot be told which ones; it wanted another session's stale branch first.
 Repo decisions D0980 to D0987, architecture sections 70 and 71. Next: phase B (the lab command that

@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 030adbe3-54de-4de0-b8e4-959637b22e49
-  modified: 2026-11-28T00:21:08.592Z
+  modified: 2026-11-29T11:53:58.907Z
 ---
 
 On 2026-11-27 about 17:15 MST, after I rebuilt main's chart, installed it at `target\release\rusttos-chart.exe`
@@ -26,6 +26,10 @@ up inside the Quantower style chart.)
    `F:\GitHub Repos\RustTOS\target\release\rusttos-chart_quantower_style.exe`, with the same `--market-data` and
    `--symbol 6E` as the normal shortcut. The older launcher `4 Charts\06 Open the REDESIGNED chart (preview).bat`
    opens the same program.
+   On 2026-11-29 he added: "I want to be able to call / launch either quant tower chart or the single chart bat ...
+   I want them both to work". Second launcher made that day: `C:\Users\ohjos\Desktop\RustTOS single chart.bat`
+   (main's build, `target\release\rusttos-chart.exe`). Keep BOTH bats working after any chart install or merge;
+   they share one settings folder, so one open at a time.
 3. The redesign opens as about twelve OS windows (desk bar, depth, tape, charts); to check it on screen, capture
    each window of the process, not only the main window handle.
 
