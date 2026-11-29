@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: d02ded55-483e-408b-b7ff-1c90a9ff273f
-  modified: 2026-11-22T12:04:48.224Z
+  modified: 2026-11-29T20:42:45.441Z
 ---
 
 Desktop "DimaskusPC" full inventory, read live from the machine on 2026-11-21 at 00:59 MST.
@@ -95,6 +95,17 @@ Supporting files from that session, all under `C:\Users\ohjos\Machine\`: the mem
 The `ConfiguredVoltage`, `MinVoltage` and `MaxVoltage` fields all read 1200 mV, which is the SMBIOS nominal DDR4 figure and NOT the live DIMM voltage; the 3000 C15 profile for this kit calls for 1.35 V. WMI exposes no CAS latency or subtiming at all. Use HWiNFO64, CPU-Z or the BIOS for real timings and voltage.
 
 ## Drives
+
+### What is physically behind the two RAID arrays, measured 2026-11-29 06:35 to 13:41 MST
+
+1. C: (AMD-RAID Array 1) is RAID 0 of FOUR Samsung 970 1 TB NVMe drives, firmware 1B2QEXM7 (the EVO Plus firmware family, 1,000 GB each). F: (AMD-RAID Array 2) is RAID 0 of TWO Samsung 960 512 GB NVMe drives, firmware 2B6QCXP7 (the PRO family). All six links are PCIe Gen3 x4. Source without admin rights: tail of `C:\Program Files (x86)\RAIDXpert2\RC_Service.log`. `rcadm.exe` itself needs administrator. RAID driver is rcraid 9.2.0.105 from 2019-03.
+2. HOW TO BENCHMARK THESE ARRAYS: a one request at a time test with 1 MB blocks reports only 180 to 640 MB/s and is WRONG as a capacity figure. Use 16 MB blocks and parallel streams, file cache bypassed. Measured that way: C: 9,469 MB/s read and 6,267 MB/s write with 8 streams; F: 4,200 MB/s read one stream on an idle drive.
+3. F: SLOW WRITE CAUSE (found 2026-11-29): F: writes 1,800 to 2,600 MB/s into space freed minutes earlier, but 330 to 715 MB/s into older free space, and about 1,000 MB/s when overwriting in place. A 30 GB file was fast for exactly the first 12 GB, the size of the test file deleted just before. So real time TRIM works, but most of F:'s free space was never trimmed. The Windows weekly task `ScheduledDefrag` is DISABLED and the last retrim was 2026-01-25. Fix prepared, NOT yet run as of 13:45 MST: `C:\Users\ohjos\Machine\Retrim_F_Drive.bat` (self elevating, one time retrim of F:, dated log beside it). Who disabled the weekly task and why is unknown; the owner had not yet decided on turning it back on.
+4. The scripts used are in the session scratchpad and may be gone; the method is: CreateFile with FILE_FLAG_NO_BUFFERING, VirtualAlloc buffer, time every 16 MB block, report speed per tenth of the pass.
+5. On 2026-11-29 the only USB storage attached was a 14.4 GB PNY stick as E: (old school, Yugioh and family files). The Samsung T7 and the Kanguru stick listed below were not plugged in.
+6. C: free space was 387 GB at 06:27 MST and 258 GB at 13:33 MST the same day, against 1,847 GB on 2026-11-21. Not investigated.
+
+### Older drive notes, measured 2026-11-21
 
 Logical volumes:
 
