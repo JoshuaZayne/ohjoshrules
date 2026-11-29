@@ -5,13 +5,15 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 87e89187-f56e-4dbe-9d1c-30ba94c6ec23
-  modified: 2026-11-29T13:15:00.041Z
+  modified: 2026-11-29T21:06:44.048Z
 ---
 
 On 2026-11-29 the owner recorded main's chart ("RustTOS single chart" bat) flashing at full screen. The cause (zoom
 flipping 1.15, 1.25, 1.15, 1.05) had been fixed on 2026-11-25 on `agent/chart-redesign` only (commit `18956a5d`,
 decisions D0775 to D0779). I ported it with `git cherry-pick -n` as `agent/fullscreen-zoom-main` (commit `a35fae2a`,
-pushed 2026-11-29 06:12 MST, not merged to main when written).
+pushed 2026-11-29 06:12 MST). It reached main the same day in round bf: main `7c133981`, tag `main-2026-11-29-bf`,
+together with the IBKR account summary repair (code 322, decision D1050, `c31d4410`). The reverse now holds for that
+repair: main has it, `agent/chart-redesign` does not until it takes main (its own D0785 retry failed 98 of 98 times).
 
 **Why:** the two charts live on branches that have not been merged since 2026-11-24, and the owner now runs both. The
 same fault can be met twice.

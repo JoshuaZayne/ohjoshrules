@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 91289bf2-7e78-473d-a1f7-297fdb2dcefb
-  modified: 2026-11-29T12:44:11.587Z
+  modified: 2026-11-29T20:57:13.026Z
 ---
 
 Measured 2026-11-24 01:27 MST: after the desktop's Windows restart its IB Gateway stayed logged out (passkey second factor, so no cold auto login), while the laptop ZayneSurface11 was recording Level 2 (6AZ26, 6EZ26, 6JZ26), ticks and bars and uploading to JoshuaZayne/RustTOS-data-backup release `intraday-<UTC day>` every 2 minutes. Nothing on the desktop pulls those uploads automatically.
@@ -30,5 +30,11 @@ Measured 2026-11-24 01:27 MST: after the desktop's Windows restart its IB Gatewa
 4. The LAPTOP still holds `6A,6E,6AH27`: it did not answer over SSH (06:21 MST). Change its job table when it is reachable.
 5. How to change a running service's arguments safely: write hold request files into `data/runtime/supervisor/requests` (JSON `action`, `entry`, `from`, `written_utc`; name `<UTC stamp>_<pid>_<action>_<entry>.json`, written under another name then renamed), wait for the same name in `answers`, edit `data/config/supervisor.json` after keeping a dated copy, then release. `data_tools.py depth-books` in `9 Data` does exactly this.
 6. `rusttos-install` gotchas: the rounds ledger is ledger.jsonl in the folder rounds under the RustTOS_agents folder, so pass `--ledger-dir "F:/GitHub Repos/RustTOS_agents"`; it REFUSES a commit with no green round there (main at 81356ee8 had none on 2026-11-29). For programs whose source did not change, the clean worktree `RustTOS_agents\install-2026-11-26` at 4413b0fe (round bd, green) with `--target-dir C:/Users/ohjos/RustTOS_targets/install-2026-11-26` and `--data "F:/GitHub Repos/RustTOS/data"` works. Entries must be in the job table first; name them by entry name.
+
+**Afternoon of 2026-11-29 (13:35 to 14:00 MST), on the owner's answers ("1. yes ... 3. I want each month out to 15, 4 build it. 5 fix it"):**
+1. IBKR's trade by trade focus is on March too: `settings/ibkr_focus.json` names `/6EH27` OUTRIGHT since 13:39:52 MST (recorder confirmed 13:39:57). The rule as code is commit c7ff92b0 on the same branch `agent/depth-roll-catch-up` (decision D1133: a root focus is resolved 16 calendar days ahead), pushed, NOT merged, NOT installed; `rusttos-ibkr-recorder` now joins the five programs to install. After the install the focus file can name `/6E` again. The chart's Focus button rewrites that file with a root, which puts the old recorder back on December until then.
+2. Every tier of `settings/stream_priority.json` has `months_out` 15 (crude, index, treasuries were 6).
+3. IBKR Flex statements and the credential rotation are launchers now, see [[reference-rusttos-desktop-commands-folder]] and [[project-security-incident-fake-webex-rat-2026-11-25]]; the Flex query and every provider side change are still the owner's to do.
+4. Gotcha kept for next time: `repo-tools check-all` has a data folder join ratchet (`check-data-joins`) that the repository rules test does not run; a literal `.join("ibkr_backfill")` counts. Run check-all before committing.
 
 Related: [[project_rusttos]], [[reference-ibkr-logins-and-subscriptions]], [[reference-rusttos-desktop-commands-folder]], [[reference-git-bash-slash-arguments]].
