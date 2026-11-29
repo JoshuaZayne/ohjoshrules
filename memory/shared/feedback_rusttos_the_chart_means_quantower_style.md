@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 030adbe3-54de-4de0-b8e4-959637b22e49
-  modified: 2026-11-29T11:53:58.907Z
+  modified: 2026-11-29T13:42:20.202Z
 ---
 
 On 2026-11-27 about 17:15 MST, after I rebuilt main's chart, installed it at `target\release\rusttos-chart.exe`
@@ -30,6 +30,10 @@ up inside the Quantower style chart.)
    I want them both to work". Second launcher made that day: `C:\Users\ohjos\Desktop\RustTOS single chart.bat`
    (main's build, `target\release\rusttos-chart.exe`). Keep BOTH bats working after any chart install or merge;
    they share one settings folder, so one open at a time.
+   2026-11-29 06:40 MST: main (81356ee8, rounds bb to be) was merged into the redesign at 60d0e8b4 (27 conflicts,
+   72,599 tests passed, pushed); that build is installed at both places the Quantower bat looks, old build kept as
+   `rusttos-chart_quantower_style_before_main_merged_2026-11-29_064040.exe`. Clashes kept, not renumbered:
+   decisions D0492 to D0498 and architecture sections 31 to 36 and 66 each name two things.
 3. The redesign opens as about twelve OS windows (desk bar, depth, tape, charts); to check it on screen, capture
    each window of the process, not only the main window handle.
 
