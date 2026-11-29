@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: 87e89187-f56e-4dbe-9d1c-30ba94c6ec23
-  modified: 2026-11-29T15:07:54.507Z
+  modified: 2026-11-29T17:27:25.206Z
 ---
 
 Measured on DimaskusPC, 2026-11-29 06:33 to 07:57 MST, while running round bf by hand with four or more other
@@ -22,6 +22,9 @@ sessions compiling:
    60 GB (`Win32_OperatingSystem.FreeVirtualMemory`).
 4. The graphics card guard starts no test while ANY `rusttos-chart.exe` is open (either chart). It waits up to 180
    minutes in line and names the process. Do not close the owner's chart; tell him the round is waiting on it.
+   On 2026-11-29 a round waited 150 minutes (07:56 to 10:26 MST) behind his open chart and ran no test. Better: have
+   the round script poll `tasklist` for `rusttos-chart.exe` (every 30 seconds, bounded) BEFORE its checks, so it
+   starts on its own when the chart closes, and give the sharded test step a limit longer than the guard's 180.
 5. The round tool (`rusttos_round --run`) takes every finished branch it finds, including other live sessions'. To
    land only named work, follow the by hand precedent of rounds be and bf: merge with --no-ff on `agent/round-XX`,
    run clippy, check-all and sharded-test on that commit, then fast forward main, tag `main-<date>-<letters>`, atomic
