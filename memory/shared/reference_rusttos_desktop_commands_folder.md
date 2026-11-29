@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: 91289bf2-7e78-473d-a1f7-297fdb2dcefb
-  modified: 2026-11-24T08:01:15.568Z
+  modified: 2026-11-29T12:22:51.227Z
 ---
 
 Set up at the owner's request on 2026-11-24: sections for the HTML pages, the Level 2 heatmap work, steps files, a CLI folder, then "each folder its own numbering" and everything checked against the code (charts, watchlist, backtesting, and subfolders for the machine learning work).
@@ -28,4 +28,13 @@ Layout of `C:\Users\ohjos\Desktop\RustTOS commands\` (every folder counts from 0
 
 Logs: `C:\Users\ohjos\Machine\rusttos_commands_*_log_2026-11-24_*.csv`. The machine learning methods on agent/ml-backtesting (kNN, PCA, linear/ridge/lasso, naive Bayes, SVM, clustering, novelty panel) have no program yet, so no launcher.
 
-Related: [[project_rusttos]], [[feedback_status_page_after_merges]].
+**Changed since (seen 2026-11-29):** the folder was synced from the laptop on 2026-11-27: there are now 8 sections plus `9 Data`, the per folder STEPS files of sections 1 to 8 were replaced by ONE read me at the top (`00 READ ME - RustTOS commands.txt` and `.html`, 5,600 lines, generated on the laptop), every launcher prints a card between `rem ==CARD-BEGIN==` and `==CARD-END==`, and the old copies sit in `older versions 2026-11-27_005424 ...`. Folder 7 now has 18 launchers.
+
+**`9 Data`, added 2026-11-29 at the owner's request** ("a folder called data ... CLI commands to verify data and ... pull the parquet files for me to inspect them, per broker, or however we are storing the files"):
+1. 19 launchers, all running `data_tools.py` in that folder (Python with pyarrow; `python data_tools.py help` lists the jobs): 01 map of stores per broker, 02 every parquet opens, 03 sealed IBKR days against their manifests, 04 lake and backup plan, 05 this computer against the data repo day by day, 06 Level 2 coverage across every copy, 07 to 15 inspect a parquet per store (optionally save rows as CSV into `inspect_output\`), 16 pull plan, 17 pull (downloads into `data\backups\pulled` only, asks yes), 18 account change report, 19 refresh balances from both brokers (read only, asks yes).
+2. The launchers are GENERATED: edit the list in `C:\Users\ohjos\Machine\rusttos_commands_data_folder_builder_2026-11-29_051000.py` and run it, do not hand edit the .bat files. `level2_compare.py` and `account_changes.py` beside it are the two report scripts.
+3. The owner asked for the pull launchers himself, so rule 1 above ("never a launcher that downloads") has this one exception; they still never write into a live recorder's folder.
+4. The top read me got only a dated row in its "what changed" table; its sections 2 to 4 and the HTML page do not list folder 9 yet.
+5. Testing gotcha: a test .cmd written with LF line endings makes cmd.exe say the launcher "is not recognized"; start the .bat directly with `Start-Process cmd.exe` to test.
+
+Related: [[project_rusttos]], [[feedback_status_page_after_merges]], [[reference-git-bash-slash-arguments]].
