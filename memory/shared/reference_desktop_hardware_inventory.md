@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: d02ded55-483e-408b-b7ff-1c90a9ff273f
-  modified: 2026-11-29T20:42:45.441Z
+  modified: 2026-11-30T05:50:18.573Z
 ---
 
 Desktop "DimaskusPC" full inventory, read live from the machine on 2026-11-21 at 00:59 MST.
@@ -103,7 +103,7 @@ The `ConfiguredVoltage`, `MinVoltage` and `MaxVoltage` fields all read 1200 mV, 
 3. F: SLOW WRITE CAUSE (found 2026-11-29): F: writes 1,800 to 2,600 MB/s into space freed minutes earlier, but 330 to 715 MB/s into older free space, and about 1,000 MB/s when overwriting in place. A 30 GB file was fast for exactly the first 12 GB, the size of the test file deleted just before. So real time TRIM works, but most of F:'s free space was never trimmed. The Windows weekly task `ScheduledDefrag` is DISABLED and the last retrim was 2026-01-25. Fix prepared, NOT yet run as of 13:45 MST: `C:\Users\ohjos\Machine\Retrim_F_Drive.bat` (self elevating, one time retrim of F:, dated log beside it). Who disabled the weekly task and why is unknown; the owner had not yet decided on turning it back on.
 4. The scripts used are in the session scratchpad and may be gone; the method is: CreateFile with FILE_FLAG_NO_BUFFERING, VirtualAlloc buffer, time every 16 MB block, report speed per tenth of the pass.
 5. On 2026-11-29 the only USB storage attached was a 14.4 GB PNY stick as E: (old school, Yugioh and family files). The Samsung T7 and the Kanguru stick listed below were not plugged in.
-6. C: free space was 387 GB at 06:27 MST and 258 GB at 13:33 MST the same day, against 1,847 GB on 2026-11-21. Not investigated.
+6. C: free space fell from 1,847 GB on 2026-11-21 to 238 GB on 2026-11-29 14:51 MST. CAUSE: RustTOS build output. Each session's own cargo output folder under `C:\Users\ohjos\RustTOS_targets\<worktree name>` is 20 to 200 GB and is NOT removed when its git worktree is removed. On 2026-11-29 22:45 MST, with the owner's OK, 19 folders whose worktree no longer existed were deleted and C: went from 254.4 to 1,002.3 GB free. Robocopy list mode had sized those 19 at 938 GB but only 748 GB came back, likely because cargo hard links files and the listing counts them twice, so treat robocopy sizes of build folders as an upper bound. How the orphans were found: folder name absent from `git -C "F:\GitHub Repos\RustTOS" worktree list`, newest file inside older than 3 days, no running program or scheduled task or launcher pointing into it. The second big item on C: is Steam at `C:\Ohjoshrules`, 377 GB.
 
 ### Older drive notes, measured 2026-11-21
 
