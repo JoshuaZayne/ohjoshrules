@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 030adbe3-54de-4de0-b8e4-959637b22e49
-  modified: 2026-11-29T13:42:20.202Z
+  modified: 2026-11-30T07:49:55.309Z
 ---
 
 On 2026-11-27 about 17:15 MST, after I rebuilt main's chart, installed it at `target\release\rusttos-chart.exe`
@@ -34,6 +34,17 @@ up inside the Quantower style chart.)
    72,599 tests passed, pushed); that build is installed at both places the Quantower bat looks, old build kept as
    `rusttos-chart_quantower_style_before_main_merged_2026-11-29_064040.exe`. Clashes kept, not renumbered:
    decisions D0492 to D0498 and architecture sections 31 to 36 and 66 each name two things.
+   2026-11-30 00:46 MST: main merged in again up to round bh (ea64e291, lab phase B) at redesign commit e5cbb512
+   (on top of another session's 1cf7cd25, P&L truth in the redesign; 72,851 tests passed, pushed). That build
+   (SHA 0179881CB6FAD68D) is at both places the Quantower bat looks; rollbacks beside the normal chart:
+   `rusttos-chart_quantower_style_pnl_build_before_round_bh_2026-11-30_004652.exe` (the 23:09 build another
+   session had left in `RustTOS_targets\chart-redesign\release`) and
+   `rusttos-chart_quantower_style_before_round_bh_2026-11-30_004652.exe`. Single chart: main ea64e291 build
+   installed 2026-11-29 22:59 MST, rollback `rusttos-chart_before_round_bh_2026-11-29_225930.exe`. New clash kept:
+   architecture section 77. Main's round bi (56009974) is in neither build. Other sessions build into
+   `RustTOS_targets\chart-redesign`, so the exe there can change without me; check its SHA before replacing it.
+   To close a chart from a script, post WM_CLOSE to the window titled 'RustTOS chart' (CloseMainWindow hits a sub
+   window on the redesign).
 3. The redesign opens as about twelve OS windows (desk bar, depth, tape, charts); to check it on screen, capture
    each window of the process, not only the main window handle.
 
