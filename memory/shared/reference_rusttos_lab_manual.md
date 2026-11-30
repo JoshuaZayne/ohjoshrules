@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: 030adbe3-54de-4de0-b8e4-959637b22e49
-  modified: 2026-11-29T14:56:09.415Z
+  modified: 2026-11-30T00:07:43.216Z
 ---
 
 Written 2026-11-25 (about 04:50 to 05:45 MST) at the owner's request for an extreme detail explanation of how
@@ -50,11 +50,15 @@ closer together than a trade's length overlap, so the Jeffreys range is too narr
 less with no rule than their break even rate (6E 5 minute needs 77.0 percent against 63 to 65).
 Command: `rusttos-levels explore ES,NQ --bars 5_min,30_min --stop 2 --target 1 --hold 20 --out FOLDER`.
 
-**Phase B (2026-11-29 07:54 MST):** branch `agent/lab-phase-b` at cbc1e018, five commits past main, PUSHED, NOT
-on main (whole test suite not run on it; two crates' tests 4,860 passed, clippy and check-all pass). Built: B1
-reliability table, B3 `rusttos-levels lab` (yardstick, linear, neighbours only), first part of C5 (research
-ledger, `--ledger FOLDER`), touch study half of B4. Not built: B2, strategy improver half of B4, rest of C5 (both
-reach into the chart crate). Decisions D1020 to D1026, architecture sections 73 to 76. First real run, read only:
+**Phase B is ON MAIN (2026-11-29 17:04 MST):** main ea64e291, tag `main-2026-11-29-bh` (round bh, pushed; whole
+suite 72,144 passed, 0 failed, 21 ignored). All of B1 to B4 plus C5: `rusttos-levels lab` runs six models
+(`--models yardstick,linear,logistic,neighbours,forest,booster`; default is still the first three), research
+ledger (`--ledger FOLDER`), count of tries reaching the Strategy dashboard and symbol ranking. Decisions D1020 to
+D1032, architecture sections 74 to 80. Still open: Plan card passes 1 try, `research_ledger` not in the data
+layout list, naive Bayes / support vectors / network not in the lab. Second run with all six models (files in
+`C:\Users\ohjos\Machine\lab_runs\2026-11-29_154125`): logistic equals linear, small trees find less, NQ sells
+still the only line of interest. Next: C1 (a model's chance traded against a barrier plan). The installed
+charts were NOT rebuilt from this main. First real run, read only:
 `rusttos-levels lab NQ,GC --bars 15_min --plan 2.5:1:20 --side both --hold-back 0.25`, files in
 `C:\Users\ohjos\Machine\lab_runs\2026-11-29_074100`. Result: no rule loses on all four sides (62.6 to 69.3
 percent against 71.8 to 71.9 break even); linear model mean area 0.54, small lift; only useful trade line is
