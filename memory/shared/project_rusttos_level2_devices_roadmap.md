@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 91289bf2-7e78-473d-a1f7-297fdb2dcefb
-  modified: 2026-11-29T20:57:13.026Z
+  modified: 2026-12-01T06:01:27.150Z
 ---
 
 Measured 2026-11-24 01:27 MST: after the desktop's Windows restart its IB Gateway stayed logged out (passkey second factor, so no cold auto login), while the laptop ZayneSurface11 was recording Level 2 (6AZ26, 6EZ26, 6JZ26), ticks and bars and uploading to JoshuaZayne/RustTOS-data-backup release `intraday-<UTC day>` every 2 minutes. Nothing on the desktop pulls those uploads automatically.
@@ -46,5 +46,7 @@ Measured 2026-11-24 01:27 MST: after the desktop's Windows restart its IB Gatewa
 
 6. b73aef12 (D1138): the Desk Board's Data repo sheet shows which computer uploads and flags a release near GitHub's 1000 files. Gotcha found: `rusttos_core::desk_board::data_repo::run_with_timeout` read no output until the program ended, so any answer larger than the pipe was "stopped after N s"; fixed there, but the INSTALLED desk board, Level 2 look and restore drill still have the old helper until the install.
 7. Handing a branch to the round driver: `rusttos_agent log NAME milestone "..." --commit HEAD` with `RUSTTOS_AGENTS_FOLDER=F:/GitHub Repos/RustTOS_agents` (the tool is built in the session's cargo output folder, `debug/rusttos_agent.exe`); merge main into the branch first (`git merge-tree --write-tree HEAD origin/main` exit 1 means conflicts) and write the merge message with `repo-tools commit-report --merge origin/main --into BRANCH`. Append only documents: main's block first, then the branch's. Windows Python cannot open `/tmp/...`; use the scratchpad path.
+
+**2026-11-30 evening (owner: "make sure we always get level 2 depth data while the market is open"):** commit 92c5f922 (D1190) on the same branch, merged level with main round bk at 1638e841, NOT installed. The held run of `rusttos-ibkr-depth-rotation` now runs `guard_turn` every second: the existing `gateway_watchdog::GatewayWatchdog` (keep-alive, IBKR notices; 1101 resubscribes) and `depth_quiet::QUIET_RULES` (one quiet book reopened at 90 s, all at 30 s, reconnect at 60 s while open; 120 s closed), steps logged to `data/runtime/level2_recoveries.jsonl`, which the Desktop status launcher lists. Limits come from measured stored books: normal single book silence max 44 s, all books together max 17 s; real outages 136, 206, 513 s. Rows keep arriving in the 15:00 to 16:00 MST break. Its printed lines used to be lost (the supervisor keeps no stdout); `say` logs them. D1191: a refused Schwab token refresh that is not JSON now reads "token refresh refused" so the stream shows "login needed".
 
 Related: [[project_rusttos]], [[reference-ibkr-logins-and-subscriptions]], [[reference-rusttos-desktop-commands-folder]], [[reference-git-bash-slash-arguments]].
