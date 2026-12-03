@@ -2,7 +2,10 @@
 name: project_rusttos_round_driver_and_tracker
 description: "RustTOS: session ohjos-1c drives merges to main (since 2026-11-11); complaints tracker, Plan 2, and where later complaints are logged"
 metadata:
+  node_type: memory
   type: project
+  originSessionId: f01a6874-9ac4-4d6d-ad67-62fd9e55879b
+  modified: 2026-12-03T15:20:25.683Z
 ---
 
 On 2026-11-11 about 01:32 MST the user said in session ohjos-1c: "I stopped everything so you can control how all the merges, branches, agents finish and tie everything to your plan. I want you driving this build ... manage how they get merged on to main". The coordinator ohjos-aa stopped writing the round at 01:34 MST and handed over (file `F:\GitHub Repos\RustTOS_agents\HANDOFF_round_k_2026-11-11_011059.md`).
@@ -23,5 +26,15 @@ The user also asked (about 02:05 MST) that every complaint be documented and tie
 2. The forward plan is Plan 2 (a gap analysis against TradingView, thinkorswim, E*TRADE, Webull and tastytrade, 87 rows, 8 phases): repo `docs/todo/2026-11-13_014831_plan_2_gap_analysis_five_platforms.md`. The steps A to P plans remain in `RustTOS_agents\plans`.
 3. Rounds are named by letters (k through av by 2026-11-13) with tags `main-<date>-<letters>`; a round is workspace clippy, `check-all`, then `sharded-test --workspace --big` through the graphics card guard, about 20 to 25 minutes.
 4. State at the 2026-11-13 restart and what to do next: [[project-rusttos-handoff-2026-11-13]].
+
+**Update 2026-12-03:** ohjos-1c is no longer running. Round bn was run by hand by session ohjos-83 at the owner's
+direct ask ("run a round to merge and install the reminders"), one branch only, because `rusttos_round --run` takes
+every ready branch and has no option to limit it. Pattern: merge `--no-ff` with a commit-report message, then check,
+clippy, repository rules, check-all and the sharded test through `rusttos-gpu-lock-6.exe --lane big`. Then fast forward
+main in `F:\GitHub Repos\RustTOS` (main is checked out there), add an annotated tag and push atomically. Records go in
+`rounds/main-<date>-<letters>_<stamp>Z/` and `merge_audit.jsonl`, and the install receipt in `C:\Users\ohjos\Machine`.
+Hand installs of a supervisor service use the hold and release request files in `data/runtime/supervisor/requests`.
+The `rusttos-install` pipeline refuses any commit that has no ledger entry from the round program. Round bm
+(`RustTOS_agents/round-bm`, opened 2026-12-02 23:27 with no live owner, 3 test failures) was left untouched.
 
 Related: [[project_rusttos]].
