@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 030adbe3-54de-4de0-b8e4-959637b22e49
-  modified: 2026-11-30T07:49:55.309Z
+  modified: 2026-12-04T15:45:00.330Z
 ---
 
 On 2026-11-27 about 17:15 MST, after I rebuilt main's chart, installed it at `target\release\rusttos-chart.exe`
@@ -45,6 +45,13 @@ up inside the Quantower style chart.)
    `RustTOS_targets\chart-redesign`, so the exe there can change without me; check its SHA before replacing it.
    To close a chart from a script, post WM_CLOSE to the window titled 'RustTOS chart' (CloseMainWindow hits a sub
    window on the redesign).
+   2026-12-04 08:40 MST: Quantower places now hold the build of redesign commit 52b77176 (SHA 90D6C67F28F0E1DF, the
+   IBKR auto login fix ported from main 257aff5f / round bj; whole suite passed 2026-11-30); rollback
+   `rusttos-chart_quantower_style_before_ibkr_auto_login_2026-12-04_084052.exe`. Owner's ask 2026-11-29: "for both
+   quant and single chart I want it to be automatically connected to IBKR": the link already dialed at start; the
+   fix makes a connected link count as logged in (Active Trader, header badge). Not built: automatic redial when
+   Gateway is down at start or the link drops (decision D1033). On 2026-12-04 the redesign lacked main's rounds bi
+   to bn (47 commits).
 3. The redesign opens as about twelve OS windows (desk bar, depth, tape, charts); to check it on screen, capture
    each window of the process, not only the main window handle.
 

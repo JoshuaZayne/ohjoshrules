@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 9447959a-e2fd-4653-b666-82c17f5f9cae
-  modified: 2026-11-23T08:56:51.037Z
+  modified: 2026-12-04T15:41:16.519Z
 ---
 
 **What the VA wants (email "Job Log Requirements for Employment Assistance Awards (EAA) Payments", eVA <eva@va.gov>, signed Michael Johnson, Employment Specialist, VBA VR&E; in joshua.a.zayne@hotmail.com Inbox, 2026-09-17 and 2026-10-07):** a job log every month, at least 20 applications, each with date applied, employer, phone, position, method of application, point of contact, outcome. Attached form "Job Log.docx" is titled JOB SEARCH ACTIVITY RECORD (7 columns).
@@ -19,6 +19,8 @@ metadata:
 
 **State on 2026-11-23 01:42 MST:** 1,080 applications on the form since 2025-05, 11 held back. Months under 20: 2026-03 to 2026-09 (September 2026 has 10); October 2026 has 25; nothing after 2026-10-15.
 **Why nothing after 10-15:** Classic Outlook has not synced joshua.a.zayne@gmail.com (where nearly all receipts land) since 2026-10-15 17:28, IMAP error 800CCCD2 on Inbox (dimaskusllc@gmail.com the same since 2026-09-20). The claude.ai Gmail connector is the spouse's mailbox, and gmailAPIManager has no credentials. Fix paths: repair that account in Outlook, or drop LinkedIn's data export `Job Applications.csv` into `output\job_applications\linkedin_export\`.
+
+**State on 2026-12-04 08:40 MST (November check):** joshua.a.zayne@gmail.com in classic Outlook was still NOT re-added (its .ost still dated 2023-01-15, Inbox frozen at 2026-10-15 17:28, 5,064 items); the user was walked through Remove + Add Account twice. ALL LinkedIn application receipts go to that Gmail (1,491 jobs-noreply since 2025-01); hotmail last got LinkedIn receipts 2025-05-29. Fresh scan of the other 8 stores (copy of the scanner that attaches once with GetActiveObject, kept in scratch) saved to the repo, old one kept as live_outlook_scan_2026.rollback_2026-11-23_013410.json; builder still shows NO November rows. Graph page through all 1,799 hotmail emails since 11-01 found no application receipts. Anholt USA "Interview times" (hangsu@anholtusa.us, 11-25) is a scam (fake Webex link the user reported); keep it off the VA form. Fidelity careers emails were webinar/newsletter only. The repo's scan_outlook_jobs.ps1 still uses New-Object + an 8 try retry loop, which breaks [[feedback_outlook_drafts_recipe]]; not changed in the repo yet.
 
 **Workday audit (2026-11-23 01:50 MST):** all 9 mailboxes hold only 106 distinct Workday emails of any date (2024: 34, 2025: 76, 2026: 56 counting folder copies); none from May 2024 on was missing from the scans. If Workday jobs feel missing, the causes are employers that send no receipt, the stalled Gmail sync, and the school mailbox u0773052@utah.edu, which is no longer in Outlook: its only saved archive covers 2026-01-02 to 2026-07-07 (294 job emails). Log from May 2024 (`--start 2024-05`): 1,416 on the form, 18 held back; default start is still 2025-05.
 
