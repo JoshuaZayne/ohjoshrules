@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: d02ded55-483e-408b-b7ff-1c90a9ff273f
-  modified: 2026-11-30T05:50:18.573Z
+  modified: 2026-12-04T16:46:11.486Z
 ---
 
 Desktop "DimaskusPC" full inventory, read live from the machine on 2026-11-21 at 00:59 MST.
@@ -104,6 +104,15 @@ The `ConfiguredVoltage`, `MinVoltage` and `MaxVoltage` fields all read 1200 mV, 
 4. The scripts used are in the session scratchpad and may be gone; the method is: CreateFile with FILE_FLAG_NO_BUFFERING, VirtualAlloc buffer, time every 16 MB block, report speed per tenth of the pass.
 5. On 2026-11-29 the only USB storage attached was a 14.4 GB PNY stick as E: (old school, Yugioh and family files). The Samsung T7 and the Kanguru stick listed below were not plugged in.
 6. C: free space fell from 1,847 GB on 2026-11-21 to 238 GB on 2026-11-29 14:51 MST. CAUSE: RustTOS build output. Each session's own cargo output folder under `C:\Users\ohjos\RustTOS_targets\<worktree name>` is 20 to 200 GB and is NOT removed when its git worktree is removed. On 2026-11-29 22:45 MST, with the owner's OK, 19 folders whose worktree no longer existed were deleted and C: went from 254.4 to 1,002.3 GB free. Robocopy list mode had sized those 19 at 938 GB but only 748 GB came back, likely because cargo hard links files and the listing counts them twice, so treat robocopy sizes of build folders as an upper bound. How the orphans were found: folder name absent from `git -C "F:\GitHub Repos\RustTOS" worktree list`, newest file inside older than 3 days, no running program or scheduled task or launcher pointing into it. The second big item on C: is Steam at `C:\Ohjoshrules`, 377 GB.
+
+7. 2026-12-04: C: was down to 36 GB free again (RustTOS build folders, about 1.9 TB listed by robocopy). With the
+   owner's "delete all the safe ones", 17 build folders of branches already on main plus `F:\GitHub Repos\RustTOS\target\debug`
+   were removed: C: 144 to 1,105 GB free, F: 82 to 194 GB. Log: `C:\Users\ohjos\Machine\disk_cleanup_safe_2026-12-04_090441.txt`.
+   Left for the owner: WSL Ubuntu vhdx 145 GB (compactable), Docker vhdx 56 GB, OneNote cache 38 GB, ComfyUI (Comfy-Desktop
+   34 GB and AMD\AI_Bundle 13 GB, an install, not an installer), `F:\RustTOS_targets\ironbeam-link` 92 GB, four Brokers repo
+   copies on F:. `Roaming\npm` holds global CLI tools, not a cache. `RustTOS_target_C` is used by the Desktop launchers;
+   `F:\GitHub Repos\RustTOS\target\release` holds the chart exes the launchers run. In Git Bash robocopy flags get mangled;
+   run robocopy listings from PowerShell.
 
 ### Older drive notes, measured 2026-11-21
 

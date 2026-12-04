@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: f01a6874-9ac4-4d6d-ad67-62fd9e55879b
-  modified: 2026-12-03T15:20:25.683Z
+  modified: 2026-12-04T16:46:06.701Z
 ---
 
 On 2026-11-11 about 01:32 MST the user said in session ohjos-1c: "I stopped everything so you can control how all the merges, branches, agents finish and tie everything to your plan. I want you driving this build ... manage how they get merged on to main". The coordinator ohjos-aa stopped writing the round at 01:34 MST and handed over (file `F:\GitHub Repos\RustTOS_agents\HANDOFF_round_k_2026-11-11_011059.md`).
@@ -36,5 +36,12 @@ main in `F:\GitHub Repos\RustTOS` (main is checked out there), add an annotated 
 Hand installs of a supervisor service use the hold and release request files in `data/runtime/supervisor/requests`.
 The `rusttos-install` pipeline refuses any commit that has no ledger entry from the round program. Round bm
 (`RustTOS_agents/round-bm`, opened 2026-12-02 23:27 with no live owner, 3 test failures) was left untouched.
+
+**Update 2026-12-04:** round bm was restarted from main and landed (tag main-2026-12-04-bm), then round bo landed six
+branches (tag main-2026-12-04-bo, main a0627e3c). LESSON: the sharded test's own build on all cores crashed rustc
+twice in rusttos-chart test programs; run `cargo test -j 6 --no-run --workspace` first, then the sharded test. After a
+branch like telegram-formats (every send must use `framed_send!`) is merged, sends written later on other branches
+fail `no_send_leaves_this_crate_without_its_frame`; frame them and add rows to SEND_SITES and docs/telegram_messages.md.
+Still open: verify-pnl pair, levels-freshness, armed-orders, ironbeam-link, chart-redesign (37 branches inside it).
 
 Related: [[project_rusttos]].
