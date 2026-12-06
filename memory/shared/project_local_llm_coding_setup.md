@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: c0a9b32a-21ae-4389-a4d6-78da8cd26041
-  modified: 2026-12-06T02:32:02.625Z
+  modified: 2026-12-06T07:47:16.927Z
 ---
 
 Desktop rig used for running local coding LLMs (set up July 2026).
@@ -36,5 +36,7 @@ Desktop rig used for running local coding LLMs (set up July 2026).
 **Qwen Code + gemma4 (2026-10-23):** Ollama now has only `gemma4:12b` and `qwen2.5:14b` (qwen3.6 is gone). The user runs Qwen Code 0.25.x via `ollama launch qwen` (config `~/.ollama/config.json`, settings `~/.qwen/settings.json`); it loads `~/.qwen/QWEN.md` plus repo `AGENTS.md`/`QWEN.md`, keeps auto-memory in `~/.qwen/memories` and `~/.qwen/projects/<cwd-slug>/memory`, chats in `~/.qwen/projects/*/chats/*.jsonl`. `sync_from_claude.ps1` now also writes a COMPACT `~/.qwen/QWEN.md` (one line per feedback memory) and mirrors files to `~/.qwen/claude-memory/`. **gemma4:12b is a thinking model:** API calls need `"think": false` + `num_predict`, or one call ran ~19K tokens to a 180 s timeout (also the cause of Qwen's repetition loops). Context is 262,144, never the problem. Qwen's own memory was rewritten 2026-10-23 (backup `~/.qwen/memory_backup_20261023_145726`). See [[project_resume_builder]].
 
 **State measured 2026-12-05 19:31 MST:** Ollama 0.40.17 holds ONLY `qwen3-embedding:0.6b`; LM Studio holds only qwen2.5-coder-7b-instruct + nomic embed. Gemma 4 31B, Qwen3-Coder-Next, qwen3.6, gemma4:12b, qwen2.5:14b are all gone. RAM is 128 GB (8 sticks at 2133), VRAM 24 GB. Recommended that day (from web guides, not yet benchmarked here): Qwen3.8 27B dense Q4_K_M (~17 GB, needs llama.cpp b10419 or newer); alternates Qwen3.6 35B-A3B (speed), Gemma 4 26B A4B (long context).
+
+**Unsloth Studio (installed by the user 2026-12-05 ~18:35 MST):** app in `~/.unsloth` (studio, own llama.cpp build 13019 with ggml-hip ROCm at `~/.unsloth/llama.cpp/build/bin/Release/llama-server.exe`, whisper.cpp, audio.cpp); launcher `%LOCALAPPDATA%\Unsloth Studio\launch-studio.ps1`. Its models land in the Hugging Face cache `~/.cache/huggingface/hub` (no HF_HOME set, so on C:), as real files in `snapshots\` with no `blobs\` copies, 55.45 GB: Qwen3.8-27B-UD-Q5_K_S (17.48 GiB, hybrid: only every 4th of 65 layers has a growing KV cache, 2 GiB per 32K at 16 bit), gemma-4-26B-A4B-it-UD-Q5_K_S (17.56 GiB, 25 of 30 layers sliding 1024, about 5.4 GiB cache at 256K), Qwen3-Coder-30B-A3B-Q4_1 (17.87 GiB, full cache 3 GiB per 32K). GGUF header reader that computes the fit: re-create from this description if the scratchpad is gone.
 
 **Ollama update (measured 2026-10-11):** Ollama is now 0.40.2. Pulled `qwen3-embedding:0.6b` (639 MB, 1024-dim, normalized) for the Brokers dashboard assistant. An embedding model at its default context (32,768 for this one) takes 5.8 GB and makes Ollama UNLOAD qwen3.6 (23 GB) to fit, so alternating embed/chat pays a 27 to 32 s reload every time; request embeddings with `options.num_ctx` 2048 and both stay resident (2.1 GB + 23 GB per /api/ps, chat reload 0.01 s). CPU embedding (`num_gpu` 0) avoids VRAM but took 35 s per 32 passages vs 0.5 s on GPU. qwen3.6 cold load 27 to 44 s; generation 25 to 41 tok/s through the assistant; `think: false` is honored. See [[project_schwab_dashboard_trading]].
