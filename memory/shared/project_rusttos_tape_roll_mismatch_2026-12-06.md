@@ -1,0 +1,27 @@
+---
+name: project-rusttos-tape-roll-mismatch-2026-12-06
+description: "RustTOS 2026-12-06: Quantower chart Time and Sales not live from IBKR because the chart picks /6EZ26 (cycle_nearest) while the recorder records trades for /6EH27 (15 day roll rule); owner chose 'chart follows roll'; three agents building"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 6942e0fd-80dd-4c9b-bc13-7344e40cb681
+  modified: 2026-12-06T23:14:41.629Z
+---
+
+Found 2026-12-06 16:10 MST (chart log `F:\GitHub Repos\RustTOS\logs\rusttos_chart_2026-12-06_161040.log`).
+
+1. The chart's IBKR tape month comes from `ibkr_contract_for_chart` (chart_app/ibkr_live.rs) -> `contract_for_symbol` -> `cycle_nearest`: front month to its last day. Same code on main and the redesign.
+2. The IBKR recorder (main build, installed) resolves a root focus with the owner's 15 calendar days left rule (D1130, `DEPTH_ROLL_DAYS_LEFT`, `recorder_focus::focus_resolve_date`). Only the focus gets tick by tick trades (`staging/ticks/<day>/<C>_trades.csv`); other months get only `_top.csv`.
+3. So for about 15 days before each expiry the tape finds no IBKR trades and falls back to Schwab. On 2026-12-06 Schwab's stream was also down ("network: expected value at line 1 column 1").
+4. Root chart IBKR prints also need the Schwab month check (`check.trusted`) unless the symbol is dated.
+
+**Owner decision (2026-12-06):** "Chart follows roll": a root chart uses the same 15 day rule for its IBKR month, so tape, candles and DOM show the rolled month.
+
+**Agents started 2026-12-06 ~16:25 MST, all based on agent/chart-redesign, not merged yet:** agent/redesign-tape-roll (D1410-D1419), agent/redesign-no-order-confirm (owner: "remove the live order confirmation step. it doesnt work", D1420-D1429), agent/redesign-tape-size (owner: "see the size difference in the full time and sales", D1430-D1439).
+
+Related: [[project-rusttos-chart-redesign]], [[feedback-rusttos-the-chart-means-quantower-style]], [[project_rusttos]].
+
+**Added 2026-12-06 ~16:20 MST.**
+1. Live price not working: the Schwab login expired on 2026-11-29. The token in Brokers_merge\data\schwab\schwab_token.json was created 2026-11-22 18:29 UTC, and the refresh token lasts 7 days. The Schwab stream has been stale since 2026-11-29 15:02 MST and logs "network: expected value at line 1 column 1". The owner must log in again (2FA). On a root chart, IBKR never drives the candles without Schwab's month check, so the price freezes. The chart's own IBKR link asks depth for the bare "6E", and IBKR answers error 200. Both points were added to the tape-roll agent's scope.
+2. Fourth agent: agent/redesign-percent-change (D1440-D1449). Owner: "I'd like to see the percentage change per symbol / per graph".
+3. QUEUED, not started yet (four agents is the cap): an IBKR only Quantower chart. Owner: "make me a quant tower chart just for IBKR, that automatically connects to IBKR, the gateway (if its up) pull data etc". Plan: a new data source "IBKR only" (no Schwab at all, recorder files + IBKR backfill + the chart's own link), a `--source ibkr-only` style flag and a Desktop bat "RustTOS Quantower IBKR only chart.bat". Start it as agent/redesign-ibkr-only from agent/redesign-tape-roll once that branch finishes. Today `--no-schwab` only stops Schwab REST calls; IBKR still waits on Schwab's month check.
