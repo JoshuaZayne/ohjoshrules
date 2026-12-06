@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 91289bf2-7e78-473d-a1f7-297fdb2dcefb
-  modified: 2026-12-06T11:28:52.056Z
+  modified: 2026-12-06T13:00:15.408Z
 ---
 
 Owner asked 2026-12-05 ~23:55 MST for structured outputs + Jinja expressions on RustTOS data (backtests, Quant Pivots, AEMA) to train LLMs; then Unsloth Studio Data Recipes (http://127.0.0.1:8889/data-recipes; Studio serves on 8889, Data Designer 0.5.4). Every gold answer comes from RustTOS's printed numbers, never from an LLM.
@@ -17,7 +17,8 @@ State as of 2026-12-06 ~04:40 MST:
 4. Explainer `inspect_adapter.py` + `trainllm/explain/` writes docs/how_training_works/HOW_TRAINING_WORKS_<stamp>.md + facts + graphs (light and dark). Verified: logged LR = formula; optimizer fingerprint (A's m/sqrt(v) = 0.1/sqrt(0.001) = 3.1623 when A had one gradient: measured median 3.1748); hand Q4_K/Q6_K/Q4_0 decoders equal gguf's exactly; Q4_K_M placement = llama.cpp use_more_bits; GGUF carries delta W (slope 0.998).
 5. GOTCHA found by measurement: Studio's GGUF export quantizes from 32 bit merged weights (the part a bfloat16 copy would lose still shows, slope 1.03), NOT bfloat16; Unsloth _merge_lora keeps the loaded dtype.
 6. Owner decisions 2026-12-06: trained models saved to D:\trainLLM_models (SanDisk USB, FAT32; ONLY that folder on D:) and GitHub release attachments split under 2 GB; personal and legal repos stay out of training unless named.
-7. In progress (agents, 2026-12-06 ~04:35 MST): save_trained_model.py / restore_trained_model.py; audit_training_data.py (what the trainer sees, number provenance, leakage, shuffled answer control); per repo LoRA adapters as GGUF LoRA files with llama-server hot swap (build_repo_datasets.py, train_repo_models.py, switch_repo_model.py), training only after the comparison.
+7. Done by 06:00 MST, all pushed (main c9350aa): audit 0e365e3 (found the comparison mix had 0 touch odds, pivot, backtest rows: the character cap dropped them; cut AEMA answers; hidden prompt texts; wrong touch odds verdicts; dust profit factors); fixes 14a5a7a (verdicts from the odds table net cell, texts shown, DUST_GROSS_LOSS_USD 0.01, compare_models.py --max-tokens); per repo pipeline 78ba783 (41 repos read, 33 datasets, 6.8 h queue, llama-server switch with --lora-scaled file:0 because --lora-init-without-apply leaves adapters ON); save/restore 553ef0f (model 1 in store, D:\trainLLM_models, release model-gemma-4-E2B-it_compare-2026-12-06_031346; USB writes ~2.3 MB/s).
+8. Open owner choices: 8,192 tokens plus trimmed prompts (4,096 fits no odds, pivot or backtest rows), splitting backtest answers, Brokers_merge, deleting C:\Users\ohjos\.cache\trainllm\base_gguf bf16 (9.31 GB); push refreshed recipes to Studio and retrain the winner after the comparison.
 
 Gotchas: rusttos-levels `streaks` writes data/reports even with --no-save, `lab` writes the research ledger (both refused). Data Designer 0.5.4 lacks `upper` and from_config drops processors. Adapter inference in transformers 1.8 tok/s vs GGUF 149 to 221 tok/s; 8,192 tokens spilled 8.8 GB to shared memory.
 
