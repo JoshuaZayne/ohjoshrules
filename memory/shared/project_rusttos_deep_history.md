@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 030adbe3-54de-4de0-b8e4-959637b22e49
-  modified: 2026-12-07T05:28:22.191Z
+  modified: 2026-12-07T09:36:09.981Z
 ---
 
 Owner, 2026-12-06 about 21:40 MST: "I want each 3 filled. daily of 20 years or more for all the contracts on our
@@ -43,11 +43,30 @@ Rule learned: gate a live write on the "is another writer running" check in a se
 2. The machine runs out of commit memory when several sessions build (page file fixed at 16 GB). A self elevating
    launcher waits on his Desktop: "Raise the Windows page file (run once).bat".
 
-**Still to build:** stocks' daily pull (the pull programs do minute candles only; 73 held symbols are in
-`data/schwab_accounts` statements, none has daily candles; D drive staging has daily for 177 others); PA daily;
-roll adjustment question; E[X] in average ranges; a small tested tool to bring the IBKR 1 day (2017 on) and 4 hour
-(2019 on) dated contract history from staging `C:\Users\ohjos\usb_import_2026-12-05_201728\data` into the live
-curve history, filling only times the live files lack (the existing importer cannot limit sizes or fill only);
-intraday 3 to 5 years (archive 30 minute to 2 hour from 2020 has unproven time zones).
+**2026-12-07, 00:00 to 02:36 MST:** the stocks' daily pull is built and RUN from IBKR (`rusttos-stock-daily`,
+`crates/rusttos-alerts/src/stock_daily.rs`, client id 8955; D1473, D1474): 71 held securities have daily files in
+`data/stock_history/timeframe=1_day` (275,410 days; FUTU from 2019-03-08, QXO 2017-04-19, MO and O 2006-12-11, to
+2026-12-04); reports `data/reports/stock_daily_2026-12-06_235942`, `_2026-12-07_001616`, `_014831` (proof run: 71
+asked, 0 refused, 0 to add). Faults found and fixed on the way: the watchlist writes futures without a slash, so CL,
+ES, HG, NG were pulled as stocks (set aside in `data/stock_history/set_aside/2026-12-07_001133_...`, not deleted);
+`--held` missed positions with no trade on record (BLK, CAT, HLT; now read from `*_accounts.json`); client id 8959
+clashed with the option history probe (found by round bs's repository rules). Another session's USB import wrote
+175 more daily stock files there at 00:40 (not mine).
+Numbers were renumbered because round br landed first: D1471 (long daily series), D1472 (staged fill), D1473,
+D1474 (stock pull), D1470 (ATR counts in search), sections 124 to 127. Round br ALSO added a fill only mode to the
+USB archive importer (main's D1456, D1457): two tools for one job, to compare.
+ATR trailing stop E[X] (owner asked twice): `rusttos-levels touches SYMBOL --outlook` now prints the stop's past
+sides and the net E[X] of a reversal and of touches (D1475, `atr_trail_outlook.rs`, `trail_outlook_tables.rs`);
+a stock's money is per share with no commission (D1476). First runs: a reach holds 43% to 54%; no row positive with
+a star; ES and NQ daily touches negative with a star. Reports:
+`C:/Users/ohjos/Machine/deep_history/atr_stop_outlook_2026-12-07_022743`.
+Round bs (branch `agent/round-bs`, head 772ef4b7, record `RustTOS_agents/rounds/main-2026-12-07-bs_2026-12-07_085333Z`)
+carries all of it to main; its checks started 02:35 MST. After it lands: tag, push, reinstall
+`data/bin/rusttos-levels.exe` (rollback copy first), write the round worklog. If a later session finds main still at
+b7ad9d79, the round did not land: read the round folder's README.
+
+**Still to build:** PA daily and the store top up (need the owner's Schwab login); roll adjustment question; E[X] in
+average ranges; which copy has the right 4 hour, 1 hour and 30 minute clock; intraday pulls from IBKR (stocks 30
+minute and 1 hour for 5 years; continuous futures from 2023-09-27); the ATR counts and outlook as chart chips.
 
 Related: [[project_rusttos]], [[reference-rusttos-lab-manual]], [[reference-desktop-game-mode]].
