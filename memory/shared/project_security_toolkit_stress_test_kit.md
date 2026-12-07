@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 24d3d1c5-abfb-434b-8d74-d3e7302d426f
-  modified: 2026-12-07T15:35:14.223Z
+  modified: 2026-12-07T18:33:04.402Z
 ---
 
 Built 2026-12-07 because the owner is buying a USED computer that should have an RTX 5080 and fears a scam.
@@ -32,6 +32,13 @@ Repo F:\GitHub Repos\DimaskusSecurityToolkit_AnyComputer, branch hardware-verifi
    with stress --quick (45 s GPU, 30 s CPU, 20 s combined, 1 memory pass), 175 s hard limit, prints specs + every
    FAIL/WARN. Measured 118 s on the desktop (not elevated). F = full 50 min run. Blender is full-only (3 scenes x
    30 s fixed renders, cannot fit).
+6. Owner 2026-12-07 10:18 MST: wiped computer support. Do NOT clone his Windows. Reset Windows at setup screen:
+   Shift+F10 runs the kit as admin with no account. scripts\Get-NvidiaDriverFiles.ps1 (NVIDIA 621.47, signature +
+   INF lists DEV_2C02) and Install-NvidiaDriverIfMissing.ps1 (pnputil, only when an NVIDIA card has no NVIDIA driver)
+   run before the timed test; on G:. Blank drive: linux_test_stick\ boots Omarchy 4.6.0 x86 "Try" mode (Space at
+   welcome) + TESTKIT exFAT partition with linux\run_three_minute_test.sh and the Linux stress binary (built in WSL).
+   Stick NOT written yet: owner's 32 GB stick, back its files up to C:\Users\ohjos\Archive with hash check first, then
+   step3_prepare_test_stick.bat. Roadmap 2026-12-07_101946_computer-test-kit-blank-computer-nvidia-driver-and-omarchy-stick.md.
 
 **Design lesson:** a recurrence a = a*m + c with |m| < 1 converges, which washes out wrong answers; half the
 accumulators use m = -1 (never settles) so a single error persists to the final check.

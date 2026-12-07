@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 030adbe3-54de-4de0-b8e4-959637b22e49
-  modified: 2026-12-07T09:36:09.981Z
+  modified: 2026-12-07T18:51:09.768Z
 ---
 
 Owner, 2026-12-06 about 21:40 MST: "I want each 3 filled. daily of 20 years or more for all the contracts on our
@@ -67,6 +67,14 @@ worklog is on branch `agent/round-bs-worklog` (pushed), waiting for the next rou
 outlooks and a one page summary: `C:/Users/ohjos/Machine/deep_history/daily_outlook_held_2026-12-07_023532`.
 Learned from round br's tag: the coordinator's rule is cargo at 4 jobs and only with 30 GB or more of free commit
 memory (made after the IBKR recorder crashed 2026-12-06 22:12 MST); follow it in later rounds.
+
+**Backfill bug found 2026-12-07 by another session's front month fill (fix NOT made; owner's call):**
+`plan_chunks` (`crates/rusttos-ibkr/src/history.rs:485`) steps back exactly 7 days per one week request for 1, 5 and
+15 minute bars. A week ending on a Monday holiday comes back a session short, so the Tuesday before falls between two
+chunks: trading dates 2026-05-19 and 2026-09-01 were missing for EVERY contract the fill downloaded (confirmed in the
+live files). Month chunks (30 minute, 1 hour, 4 hour) overlap and are fine. Evidence (request lines, end sent, first
+and last bar): `C:\Users\ohjos\ibkr_front_fill_2026-12-06_220502\work\holiday_chunk_evidence_2026-12-07_095615.csv`.
+Any intraday pull from this plan should overlap its week chunks or check those dates afterwards.
 
 **Still to build:** PA daily and the store top up (need the owner's Schwab login); roll adjustment question; E[X] in
 average ranges; which copy has the right 4 hour, 1 hour and 30 minute clock; intraday pulls from IBKR (stocks 30

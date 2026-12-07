@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 1357db99-9ad1-48ec-8f53-a505f7663727
-  modified: 2026-12-07T06:25:23.449Z
+  modified: 2026-12-07T18:51:14.717Z
 ---
 
 ## CURRENT RULE, set by the owner 2026-11-22 13:15 MST
@@ -98,3 +98,11 @@ Interpretation (mine): this applies to any heavy compile work on the desktop, no
    work, 30 merged worktrees with their data/ moved aside, 3 losing comparison models, hash verified duplicates) took
    C: to about 786 GB free; receipts in C:\Users\ohjos\Machine. Scan sizes overstate build folders by about 30 percent
    (cargo hard links).
+5. 2026-12-07 11:45 MST: C: was back at 401.7 GB free (89.2 percent) within 9 hours of that cleanup, mostly from that
+   night's merge rounds and agent builds (joined-month-fallback 155 GiB, telegram-correct 155 GiB, as-of 71 GiB by
+   file size, all three already on main). Deleting those three freed 286 GB real (receipt
+   rusttos_build_folders_removed_receipt_2026-12-07_114900.json). LESSON: delete each agent's build folder as the
+   last step of the round that lands it, not in a later sweep; one agent's folder now reaches about 150 GiB.
+6. Same morning F: passed 85 percent (125 GB free) from another session's ISO and toolkit downloads, and the IBKR
+   front month fill held its merges on the 85 percent rule. Biggest reclaimable F: item then: the unmerged
+   agent/ironbeam-link build folder F:\RustTOS_targets\ironbeam-link (93.5 GB by size), left for the owner to decide.
