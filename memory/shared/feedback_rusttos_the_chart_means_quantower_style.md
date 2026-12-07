@@ -52,6 +52,20 @@ up inside the Quantower style chart.)
    fix makes a connected link count as logged in (Active Trader, header badge). Not built: automatic redial when
    Gateway is down at start or the link drops (decision D1033). On 2026-12-04 the redesign lacked main's rounds bi
    to bn (47 commits).
+   2026-12-06 20:07 MST: Quantower places now hold the build of redesign commit 4601c1e0 (SHA E52A793E0516F467,
+   the watch for IB Gateway ported from main branch commit 05b16fdb; whole suite 72,863 passed, 0 failed); rollback
+   `rusttos-chart_quantower_style_before_gateway_watch_2026-12-06_200714.exe`. Owner's ask that day: "make sure
+   that the quant tower has buttons to get live data, but that there is code that will pick up with ib gate is open
+   and start getting the correct data". Built: while the link is down the chart looks at the ports every 15 seconds
+   and makes Connect's dial when one answers; Disconnect stands it down; ONLY the main window dials (each chart
+   window has its own link on client id 8918, so the desk's three windows used to make three dials and two were
+   refused at every start). The recorder's 5 minute wait also ends within 10 seconds of the port answering, in
+   code only: the running recorder is the old program until the owner allows a rebuild and restart.
+   NEVER run chart tests with plain `cargo test -p rusttos-chart`: go through
+   `RustTOS_agentsinusttos-gpu-lock-6.exe --lock-dir ...\.gpu_test_lock -- cargo test ...` (I ran 508
+   unguarded that day while the owner's chart had been open; his chart's log ended at 16:32:56 with no clean exit,
+   cause unknown). And run ONE heavy build at a time: several sessions building at once ran the machine out of
+   commit memory (page file fixed at 16 GB) at 17:06 to 17:21 MST.
 3. The redesign opens as about twelve OS windows (desk bar, depth, tape, charts); to check it on screen, capture
    each window of the process, not only the main window handle.
 

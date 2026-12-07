@@ -66,5 +66,17 @@ linear on NQ sells, 109 of 144 (75.7 percent, range 68.2 to 82.1). The held back
 UTC) is UNUSED: keep it for one `--final --held-from 2026-09-22T09:15` run on a candidate chosen beforehand.
 Stored candles have holes (NQ 2026-06-17 to 2026-08-27, GC 2026-06-19 to 2026-07-24; inferred, not traced).
 
+**Phase C started 2026-12-06 (branch `agent/lab-c1-atr-count`, commit 65f2410b, in round bq):** C1 done: the
+general simulator keeps a signal's own stop and target (`Signal::ladder`), and `rusttos_chart::barrier_exits`
+(`barrier_exit`, `barrier_signals`, `barrier_rules`, `same_ending`) builds them from a `BarrierPlan`; tests prove the
+simulator equals the barrier label trade for trade. Next: C2 (`BarrierStrategy` implementing `TradeSource`). Same
+commit: the ATR trailing stop's counts (age since the flip, quiet since price last reached the stop, touches that
+held; `trail_count`, `trail_count_columns` in `atr_trailing_stop.rs`), printed by `rusttos-levels` under the AEMA
+table; NOT in the chart's chips yet. Measured first (script `lab-scriptstr_trail_count.py`, output
+`atr_trail_count_output_2026-12-06_174355.txt`): a reach of the stop holds about half the time whatever the counts
+are; flips and touches have no expected return apart from zero; one untested lead (flips ending a long side do
+worse on 5 minute, 4 hour and daily candles). Decisions D1452 and D1453, architecture section 119. Another
+session's `agent/backtest-timeframes` (2026-12-06) adds weekly and monthly candles to `rusttos-backtest`.
+
 Code facts in the pages are from `agent/ml-backtesting` at dc821fe3; recheck against the code before relying
 on them. Related: [[project_rusttos]], [[feedback_verifiable_claims]].
