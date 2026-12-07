@@ -1,0 +1,33 @@
+---
+name: project-security-toolkit-stress-test-kit
+description: "Full computer test kit (2026-12-07) in DimaskusSecurityToolkit_AnyComputer: Rust wgpu stress test exe, driver age + CoD readiness checks, Blender runner, one FULL_COMPUTER_TEST.bat on G:\\ComputerTestKit; uncommitted"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 24d3d1c5-abfb-434b-8d74-d3e7302d426f
+  modified: 2026-12-07T11:54:43.065Z
+---
+
+Built 2026-12-07 because the owner is buying a USED computer that should have an RTX 5080 and fears a scam.
+Repo F:\GitHub Repos\DimaskusSecurityToolkit_AnyComputer, branch hardware-verification-2026-12-06, all UNCOMMITTED
+(owner decides). Roadmap: CodeMapping_Brain/content/roadmaps/2026-12-07_042024_security-toolkit-full-stress-test-kit.md.
+
+1. stress_test/ (Rust, wgpu 30.0.1 pinned to RustTOS's vetted versions, build --offline):
+   graphics FP32 speed / clock = working cores (5080 10,752 vs 5070 Ti 8,960), exact answer checks, all VRAM
+   filled+verified, memory bandwidth, long run with nvidia-smi telemetry; processor clock by dependent add chain,
+   AVX2 FMA load with answer sheet, memory pattern test; combined GPU+CPU phase (power supply test). Watchdog
+   (120 s silence), Job Object kills helpers, report saved after every phase. Build: stress_test\Build-StressTest.ps1
+   (target folder %USERPROFILE%\cargo_targets\computer_stress_test, exe copied to stress_test\bin, gitignored).
+2. Driver currency + Call of Duty readiness added to scripts\Invoke-HardwareVerification.ps1 by a helper agent
+   (NVIDIA RTX 50 minimum drivers, 572.16 for the 5080; AMD fTPM 3.*.0.* FAIL).
+3. Blender Benchmark: scripts\Get-BlenderBenchmarkFiles.ps1, Invoke-BlenderBenchmark.ps1, BlenderBenchmarkShared.ps1,
+   data in blender_benchmark\ (Blender 5.2.0). RTX 5080 OptiX median about 9,100.
+4. Kit: scripts\New-ComputerTestKit.ps1 -Destination G:\ComputerTestKit (reuses the hardware stick builder),
+   launcher launchers\FULL_COMPUTER_TEST.bat. -CheckOnly after visiting a seller.
+
+**Design lesson:** a recurrence a = a*m + c with |m| < 1 converges, which washes out wrong answers; half the
+accumulators use m = -1 (never settles) so a single error persists to the final check.
+**Unverified:** core count thresholds (PASS at 88 percent) were never run on a real NVIDIA card; first run on a
+genuine 5080 should confirm them. G: is a GoPro SD card; its footage was moved to
+C:\Users\ohjos\Videos\GoPro_from_SD_card_2026-12-07_042209 with SHA-256 receipts in C:\Users\ohjos\Machine.
+Related: [[project_hardware_verification_tool]], [[project_cod_tpm_attestation]], [[feedback-no-unbounded-waits-stoppable-code]].
