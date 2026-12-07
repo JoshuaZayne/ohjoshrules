@@ -60,10 +60,13 @@ sides and the net E[X] of a reversal and of touches (D1475, `atr_trail_outlook.r
 a stock's money is per share with no commission (D1476). First runs: a reach holds 43% to 54%; no row positive with
 a star; ES and NQ daily touches negative with a star. Reports:
 `C:/Users/ohjos/Machine/deep_history/atr_stop_outlook_2026-12-07_022743`.
-Round bs (branch `agent/round-bs`, head 772ef4b7, record `RustTOS_agents/rounds/main-2026-12-07-bs_2026-12-07_085333Z`)
-carries all of it to main; its checks started 02:35 MST. After it lands: tag, push, reinstall
-`data/bin/rusttos-levels.exe` (rollback copy first), write the round worklog. If a later session finds main still at
-b7ad9d79, the round did not land: read the round folder's README.
+Round bs LANDED 2026-12-07 03:18 MST: main = 772ef4b7, tag `main-2026-12-07-bs`, pushed (72,451 tests planned,
+72,429 passed, 0 failed, 22 ignored). `data/bin/rusttos-levels.exe` reinstalled from it at 03:24 MST (SHA begins
+892117C904FC10AE; rollback `target/release/rusttos-levels_before_round_bs_2026-12-07_032416.exe`). The round's
+worklog is on branch `agent/round-bs-worklog` (pushed), waiting for the next round. Held securities' daily
+outlooks and a one page summary: `C:/Users/ohjos/Machine/deep_history/daily_outlook_held_2026-12-07_023532`.
+Learned from round br's tag: the coordinator's rule is cargo at 4 jobs and only with 30 GB or more of free commit
+memory (made after the IBKR recorder crashed 2026-12-06 22:12 MST); follow it in later rounds.
 
 **Still to build:** PA daily and the store top up (need the owner's Schwab login); roll adjustment question; E[X] in
 average ranges; which copy has the right 4 hour, 1 hour and 30 minute clock; intraday pulls from IBKR (stocks 30
