@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 1357db99-9ad1-48ec-8f53-a505f7663727
-  modified: 2026-11-22T20:13:47.328Z
+  modified: 2026-12-07T06:25:23.449Z
 ---
 
 ## CURRENT RULE, set by the owner 2026-11-22 13:15 MST
@@ -81,3 +81,20 @@ round had filled drive F (a recorder lost 8,670 rows) and a memory stop had kill
 2026-11-22 the owner asked to look at the resources again and approved four at 6 jobs with the output moved to C:.
 
 Interpretation (mine): this applies to any heavy compile work on the desktop, not only RustTOS.
+
+## 2026-12-06: COMMIT LIMIT, not RAM, is the real ceiling; and C: refilled to 95.6 percent
+
+1. The IBKR recorder crashed at 22:12:44 MST (0xc0000409) in the SAME second Windows logged a low virtual memory
+   condition (System log, Resource Exhaustion Detector event 2004): rustc 14.7 GB, python (Unsloth training) 13.2 GB,
+   svchost 9.4 GB. Two rustc processes crashed the same way at 22:02:41. Physical RAM was about half free: the page
+   file is FIXED at 16 GB, so the commit limit is only 143.9 GB. Rust's abort on a failed allocation shows as
+   0xc0000409 on Windows.
+2. Rule from then on: before every cargo build or test step, read (Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory
+   (KB); under 30 GB, wait. Agents were also told -j 4 that night. Free physical memory is the wrong check.
+3. Fix prepared, NOT applied (needs the owner's double click and maybe a restart):
+   C:\Users\ohjos\Machine\raise_page_file_2026-12-06_232500.bat (page file maximum 16 to 64 GB).
+4. C: had refilled from 1,908 GB free (11-22) to 154 GB free: 37 RustTOS build folders held about 1.79 TB (chart
+   redesign family alone about 730 GB, one folder per worktree). Cleanup that night (build folders of merged or idle
+   work, 30 merged worktrees with their data/ moved aside, 3 losing comparison models, hash verified duplicates) took
+   C: to about 786 GB free; receipts in C:\Users\ohjos\Machine. Scan sizes overstate build folders by about 30 percent
+   (cargo hard links).

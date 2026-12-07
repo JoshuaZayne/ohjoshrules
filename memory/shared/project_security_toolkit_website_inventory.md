@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: f64b3a1f-afc7-4239-a409-3e07dcf471a5
-  modified: 2026-12-07T05:43:29.300Z
+  modified: 2026-12-07T06:03:35.160Z
 ---
 
 Built 2026-12-06 because the owner asked that the desktop security code capture "all of the websites we have
@@ -40,6 +40,23 @@ ever visited before it deletes everything", to get a list of OAuth sites to sign
    Chrome, Brave and Edge were open: their three cookie files). 4,204 sites, 17 sign in accounts, 475 sites
    with proof of an account, 947 saved logins, 117 OAuth sign ins, 22,230 history rows back to 2020-07-06.
    The owner still has to run launcher 09 option 2 (closes browsers) for a COMPLETE one.
+
+8. Second commit `5580ef3` (pushed 2026-12-06 23:07 MST), tool version 1.1, on two more owner requests:
+   (a) "highlight websites that might have cc or money": rows flagged MONEY (name pattern
+   `$script:MoneySitePattern`) or CARD LIKELY (checkout/billing page or title, a payment service reached
+   from the site via History `visits.from_visit`, or `$script:CardOnFileSites`), page switch "Show only
+   money and card sites", and `saved_payment_cards_<stamp>.csv` (type, expiry, last four only where the
+   browser stores that readable; never the number or name on card). Real run found 12 saved cards in
+   Chrome, Brave and Edge, 101 MONEY and 106 CARD LIKELY sites.
+   (b) "for apps that hold site cookies can we get the information that it holds": section 4 shows per
+   app the folder and per site cookie counts, sign in cookie NAMES, validity, last used, expiry;
+   `cookie_details_by_app_and_browser_<stamp>.csv` has one line per cookie. Cookie VALUES are never read:
+   I told the owner that is deliberate (they are live session keys). Test count is now 78.
+   Latest real page: `Desktop\Security Reports\WebsiteInventory_2026-12-06_225429` (still INCOMPLETE,
+   browsers open). Older folders 222645 and 223623 are superseded.
+9. The owner's add only rule was applied to this script too: a script that diffs against the previous
+   commit and inserts `# ORIGINAL (kept under the add only rule): ...` above each replaced line (`//`
+   inside the C# and JavaScript here strings). Do that before every commit to the toolkit.
 
 Findings worth knowing next time:
 1. Nothing in the toolkit cleared browsers before this; the 2026-11-25 wipe was done by hand in a session.
