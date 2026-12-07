@@ -62,10 +62,16 @@ up inside the Quantower style chart.)
    refused at every start). The recorder's 5 minute wait also ends within 10 seconds of the port answering, in
    code only: the running recorder is the old program until the owner allows a rebuild and restart.
    NEVER run chart tests with plain `cargo test -p rusttos-chart`: go through
-   `RustTOS_agentsinusttos-gpu-lock-6.exe --lock-dir ...\.gpu_test_lock -- cargo test ...` (I ran 508
+   `RustTOS_agentsin
+usttos-gpu-lock-6.exe --lock-dir ...\.gpu_test_lock -- cargo test ...` (I ran 508
    unguarded that day while the owner's chart had been open; his chart's log ended at 16:32:56 with no clean exit,
    cause unknown). And run ONE heavy build at a time: several sessions building at once ran the machine out of
    commit memory (page file fixed at 16 GB) at 17:06 to 17:21 MST.
+   2026-12-06 22:14 MST: single chart place holds the build of main 87d6ffd6 (round bq, SHA D835ABB4901E522C);
+   rollback `rusttos-chart_before_round_bq_2026-12-06_221412.exe`. `datainusttos-levels.exe` is round bq's
+   (rollback `targeteleaseusttos-levels_before_round_bq_2026-12-06_215831.exe`). Another session proved that
+   day that closing the chart's black console window ends the chart with no last log line, and made
+   `rusttos-chart-window.exe` (single chart bat uses it); the Quantower bat still opens the old way.
 3. The redesign opens as about twelve OS windows (desk bar, depth, tape, charts); to check it on screen, capture
    each window of the process, not only the main window handle.
 

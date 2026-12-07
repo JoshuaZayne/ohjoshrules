@@ -66,7 +66,7 @@ linear on NQ sells, 109 of 144 (75.7 percent, range 68.2 to 82.1). The held back
 UTC) is UNUSED: keep it for one `--final --held-from 2026-09-22T09:15` run on a candidate chosen beforehand.
 Stored candles have holes (NQ 2026-06-17 to 2026-08-27, GC 2026-06-19 to 2026-07-24; inferred, not traced).
 
-**Phase C started 2026-12-06 (branch `agent/lab-c1-atr-count`, commit 65f2410b, in round bq):** C1 done: the
+**Phase C started 2026-12-06; C1 is ON MAIN (round bq, main 87d6ffd6, tag `main-2026-12-06-bq`, pushed 21:39 MST; from branch `agent/lab-c1-atr-count` commit 65f2410b):** C1 done: the
 general simulator keeps a signal's own stop and target (`Signal::ladder`), and `rusttos_chart::barrier_exits`
 (`barrier_exit`, `barrier_signals`, `barrier_rules`, `same_ending`) builds them from a `BarrierPlan`; tests prove the
 simulator equals the barrier label trade for trade. Next: C2 (`BarrierStrategy` implementing `TradeSource`). Same
