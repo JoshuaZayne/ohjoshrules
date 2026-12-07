@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 24d3d1c5-abfb-434b-8d74-d3e7302d426f
-  modified: 2026-12-07T11:54:43.065Z
+  modified: 2026-12-07T12:30:34.881Z
 ---
 
 Built 2026-12-07 because the owner is buying a USED computer that should have an RTX 5080 and fears a scam.
@@ -23,7 +23,10 @@ Repo F:\GitHub Repos\DimaskusSecurityToolkit_AnyComputer, branch hardware-verifi
 3. Blender Benchmark: scripts\Get-BlenderBenchmarkFiles.ps1, Invoke-BlenderBenchmark.ps1, BlenderBenchmarkShared.ps1,
    data in blender_benchmark\ (Blender 5.2.0). RTX 5080 OptiX median about 9,100.
 4. Kit: scripts\New-ComputerTestKit.ps1 -Destination G:\ComputerTestKit (reuses the hardware stick builder),
-   launcher launchers\FULL_COMPUTER_TEST.bat. -CheckOnly after visiting a seller.
+   launcher launchers\FULL_COMPUTER_TEST.bat. -CheckOnly after visiting a seller (it drops the kit's own files
+   from the hardware check's EXTRA list, so only a planted file shows; tested with one). BUILT on G: and
+   checked 2026-12-07 ~05:25 MST (7,121 kit files + 10 hardware files). Desktop quick run: PASS 16 WARN 3 FAIL 0.
+   PowerShell gotcha: Start-Process -PassThru needs `$null = $process.Handle` or ExitCode comes back empty.
 
 **Design lesson:** a recurrence a = a*m + c with |m| < 1 converges, which washes out wrong answers; half the
 accumulators use m = -1 (never settles) so a single error persists to the final check.
