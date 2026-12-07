@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 24d3d1c5-abfb-434b-8d74-d3e7302d426f
-  modified: 2026-12-07T12:30:34.881Z
+  modified: 2026-12-07T15:35:14.223Z
 ---
 
 Built 2026-12-07 because the owner is buying a USED computer that should have an RTX 5080 and fears a scam.
@@ -27,6 +27,11 @@ Repo F:\GitHub Repos\DimaskusSecurityToolkit_AnyComputer, branch hardware-verifi
    from the hardware check's EXTRA list, so only a planted file shows; tested with one). BUILT on G: and
    checked 2026-12-07 ~05:25 MST (7,121 kit files + 10 hardware files). Desktop quick run: PASS 16 WARN 3 FAIL 0.
    PowerShell gotcha: Start-Process -PassThru needs `$null = $process.Handle` or ExitCode comes back empty.
+5. Owner 2026-12-07 08:00 MST: "everything in under 3 min". Launcher default (Enter) is now
+   scripts\Invoke-ThreeMinuteComputerTest.ps1: hardware check (-SkipBenchmark, ~40 s) in a hidden window IN PARALLEL
+   with stress --quick (45 s GPU, 30 s CPU, 20 s combined, 1 memory pass), 175 s hard limit, prints specs + every
+   FAIL/WARN. Measured 118 s on the desktop (not elevated). F = full 50 min run. Blender is full-only (3 scenes x
+   30 s fixed renders, cannot fit).
 
 **Design lesson:** a recurrence a = a*m + c with |m| < 1 converges, which washes out wrong answers; half the
 accumulators use m = -1 (never settles) so a single error persists to the final check.
