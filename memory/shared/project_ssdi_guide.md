@@ -16,4 +16,4 @@ Contents: README, docs/01 to 11 (09 disqualifiers, 10 intellectual disability + 
 
 **Why:** Dollar figures change every January (SGA, credit amount, TWP, COLA). The figures in the repo are 2026 and 2027, and the fee cap is $9,200.
 
-**How to apply:** Each January, add the new year's block to data/benefit_program_thresholds.json. When updating, refresh the README key-numbers table and docs/08_sources.md together. SSA blocks curl (403), so verify SSA pages through search results or Internet Archive snapshots. The user lives in CO or TX (see [[project_thicket_hill_texas_home]]), so the docs carry notes for those two states.
+**How to apply:** Each January, add the new year's block to data/benefit_program_thresholds.json. When updating, refresh the README key-numbers table and docs/08_sources.md together. SSA blocks curl (403), so verify SSA pages through search results or Internet Archive snapshots. The user lives in CO or TX (see [[project-thicket-hill-highland-dispute]]), so the docs carry notes for those two states.

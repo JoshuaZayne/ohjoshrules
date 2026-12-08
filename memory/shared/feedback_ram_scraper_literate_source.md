@@ -28,7 +28,7 @@ FROM the stale `.md` content — reverting all three edits, both in the
 freshly-built Docker image and in the local working tree on disk. The
 feature appeared to work (all tests green, code looked committed) but
 produced zero output in a real run, since the shipped code was never really
-there. See [[project_ram_megacab_scraper]] for the fix (commit `76c932f`).
+there. See [[project-ram3500-truck]] for the fix (commit `76c932f`).
 
 **How to apply:** before editing ANY file under `scraper/` (top-level
 package, not `scripts/`) directly, check for the LITCODE BANNER marker line

@@ -21,4 +21,4 @@ Consumers find it via installed import OR a device path loop (F:\GitHub Repos, C
 **Why:** user asked for a shared package instead of duplicate downloaders ([[feedback_reuse_existing_code]]).
 **How to apply:** add new FRED series to `fred_macro/catalog.py`, never a new downloader. Partial runs rewrite `manifest.json` with only those series. Gaps: ICE BofA spreads ~3 yrs only, no MOVE index on FRED, USNIM ended 2020. YouTube captions: youtube-transcript-api works; old yt-dlp gets HTTP 429.
 
-Related: [[project_brokers_schwab]], [[feedback_cross_device_paths]].
+Related: [[project-brokers-schwab-suite]], [[feedback_cross_device_paths]].

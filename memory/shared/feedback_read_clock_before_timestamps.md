@@ -12,4 +12,4 @@ Every time written into a message to another session, an agent brief, a commit, 
 
 **Why:** in the RustTOS coordinator session of 2026-11-10, hand typed times ran 7 to 20 minutes ahead of the clock twice: once overnight, then again in messages and agent briefs at about 11:00 MST. Agents copied them into worklogs, and corrections had to be sent. The user requires every claim to carry a correct time with zone ([[feedback_verifiable_claims]]).
 
-**How to apply:** before any message that names a time, run `TZ=MST7 date`. For when the user asked something, write "about HH:MM MST", taken from the nearest log line written from the clock. See [[reference-git-bash-mst-time]] (TZ=America/Phoenix silently prints UTC in Git Bash).
+**How to apply:** before any message that names a time, run `TZ=MST7 date`. For when the user asked something, write "about HH:MM MST", taken from the nearest log line written from the clock. See [[reference-git-bash-gotchas]] (TZ=America/Phoenix silently prints UTC in Git Bash).

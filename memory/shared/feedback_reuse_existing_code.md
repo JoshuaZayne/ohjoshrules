@@ -20,4 +20,4 @@ Before writing or creating any new function, class, script or module, check whet
 - If the brain is missing on a machine: `python codemap.py scan` then `python codemap.py install-hooks`.
 - Cross-project matches: suggest a shared library rather than importing across repos ad hoc.
 
-Related: [[project_codemapping_brain]].
+Related: [[project-codemapping-brain-suite]].

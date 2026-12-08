@@ -23,4 +23,4 @@ just the how.
 **How to apply:** This OVERRIDES the default "match surrounding comment density"
 for code the user asks me to author/build out. Still keep comments accurate and
 not redundant with obvious code. Applies to new build-out work; don't go
-retrofitting unrelated existing files unless asked. See [[project_ram_megacab_scraper]].
+retrofitting unrelated existing files unless asked. See [[project-ram3500-truck]].

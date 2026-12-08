@@ -19,7 +19,7 @@ The user also asked (about 02:05 MST) that every complaint be documented and tie
 2. Standing rules still hold while driving: main moves only after the full round on the exact commit; merge messages from commit-report; refresh the status page after main moves ([[feedback_status_page_after_merges]]).
 3. Tools built that night: `rusttos_round` (round planner, in repo-tools) and `rusttos-feed-watchdog` (alerts crate); both were merged into round k (agent/final-merge-3), not yet on main when this was written.
 4. User feedback that night: "stop guessing", said about a broker capability claim. Test against the broker before stating what it serves (the IBKR API stock data test: code 10089, an extra API subscription is needed; delayed data is available).
-5. Schwab keys gotcha confirmed again: `Brokers_merge\.env` holds placeholders, the real app key and secret are in `.env.secrets` ([[project_brokers_schwab]]).
+5. Schwab keys gotcha confirmed again: `Brokers_merge\.env` holds placeholders, the real app key and secret are in `.env.secrets` ([[project-brokers-schwab-suite]]).
 
 **Update 2026-11-13:**
 1. The tracker now lives in the repo: `docs/todo/2026-11-11_020723_user_complaints_tracker.md` (complaints 1 to 38). Complaints 39 to 49 and every later ask are recorded with their causes in the agents log `F:\GitHub Repos\RustTOS_agents\AGENT_LOG_2026-11-07_235708.md` and still need moving into the tracker file through a round.

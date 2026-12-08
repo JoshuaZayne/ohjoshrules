@@ -31,4 +31,4 @@ The user wants the self-assessment to highlight that they started using **LEAF**
 7. Personal data: the supervisor default in [people] is blank in code (set it in the local gitignored settings .ini); demo/test data use made-up names only. ec939a1 in history still holds the old names (user chose not to rewrite history).
 
 **Why:** numbers must come from the follow up export (`data/cc_audit_followups.csv`, gitignored), never typed in or guessed; unfilled facts stay as [[TODO]].
-**How to apply:** pending from the user as of 2026-10-15: prior year text, the CSV, LEAF go live date, real counts. Coworker names go in gitignored `private/names_to_flag.txt`. Roadmap: CodeMapping_Brain/content/roadmaps/2026-10-15_143139_va-self-assessment-builder.md. See [[reference_check_email_outlook_com]].
+**How to apply:** pending from the user as of 2026-10-15: prior year text, the CSV, LEAF go live date, real counts. Coworker names go in gitignored `private/names_to_flag.txt`. Roadmap: CodeMapping_Brain/content/roadmaps/2026-10-15_143139_va-self-assessment-builder.md. See [[reference-outlook-mail-access]].

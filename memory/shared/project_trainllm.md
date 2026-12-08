@@ -27,4 +27,4 @@ State as of 2026-12-06 ~04:40 MST:
 
 Gotchas: rusttos-levels `streaks` writes data/reports even with --no-save, `lab` writes the research ledger (both refused). Data Designer 0.5.4 lacks `upper` and from_config drops processors. Adapter inference in transformers 1.8 tok/s vs GGUF 149 to 221 tok/s; 8,192 tokens spilled 8.8 GB to shared memory.
 
-Roadmap: `F:\GitHub Repos\CodeMapping_Brain\content\roadmaps\2026-12-06_000838_trainllm-structured-outputs-jinja-datasets.md`. Related: [[project_rusttos]], [[project_local_llm_coding_setup]], [[project_codemapping_brain]].
+Roadmap: `F:\GitHub Repos\CodeMapping_Brain\content\roadmaps\2026-12-06_000838_trainllm-structured-outputs-jinja-datasets.md`. Related: [[project_rusttos]], [[project_local_llm_coding_setup]], [[project-codemapping-brain-suite]].

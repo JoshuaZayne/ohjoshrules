@@ -31,4 +31,4 @@ The user said 2026-11-07: "update agy memory so it doesnt crash outlook anymore"
 8. NEVER call `Get-GraphAccessToken` in a foreground shell. If the saved refresh token lacks the scope asked for, it falls back to a device code loop that blocks up to 15 minutes, and it prints the code with `[Console]::WriteLine`, which does NOT reach a redirected output file, so the shell looks dead. Instead POST to `/devicecode` directly, print the URL and code for the user, then exchange the code. Mail.Send was first consented on this machine 2026-11-23; the DPAPI store at %LOCALAPPDATA%\ThicketHillProperty\graph_refresh_token.dat still holds a read only grant, so asking for Mail.Send triggers a fresh sign in.
 9. Bash tool calls that `cd` into F: and grep the repo recursively routinely blow a 120 second timeout on this machine. Use the Grep tool or PowerShell for anything touching F:.
 
-Related: [[reference_check_email_outlook_com]], [[project_thicket_hill_oct2026_status]], [[project_atv_rollover_claim]], [[feedback_no_auto_reply]].
+Related: [[reference-outlook-mail-access]], [[project-thicket-hill-highland-dispute]], [[project-ticketprocessing]], [[feedback_no_auto_reply]].

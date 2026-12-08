@@ -13,7 +13,7 @@ HomeNAS moves everything off the AMD RAIDXpert2 RAID 0 arrays (C: and F:, unread
 State at 2026-12-06:
 1. 113 tests pass (Windows; Linux WSL 112 OK, 2 Windows-only skips).
 2. SATA disks NOT plugged in yet; no real copy run yet. Owner's next steps are in docs/TODO.md.
-3. iCloud Photos download (icloudpd) is built but must NOT be run until the owner says; icloudpd needs a package audit ([[project-security-toolkit-package-audit]]) and a hand sign in.
+3. iCloud Photos download (icloudpd) is built but must NOT be run until the owner says; icloudpd needs a package audit ([[project-security-toolkit]]) and a hand sign in.
 4. The final check (10_Final_Check.bat) must PASS before any RAID wipe. There is deliberately no delete command.
 
 **Why:** the owner wants all data safe and self hosted; the RAID wipe is irreversible.

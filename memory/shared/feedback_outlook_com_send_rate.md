@@ -20,4 +20,4 @@ On 2026-11-07 the attorney outreach (scripts/send_attorney_inquiries.ps1, Micros
 3. On ErrorAccountSuspend, stop immediately (do not retry, do not ask for a new sign-in in a loop); the user must verify the account at outlook.live.com (instructions in the Inbox) before anything else.
 4. The send log (documents/attorney_outreach_log.csv in ThicketHillProperty) marks failures as errors, so a later run resends only those, once.
 
-Related: [[feedback_outlook_drafts_recipe]], [[project_thicket_hill_oct2026_status]].
+Related: [[feedback_outlook_drafts_recipe]], [[project-thicket-hill-highland-dispute]].

@@ -14,4 +14,4 @@ When the user asks for wording fixes to drafts/emails, do NOT edit existing `.md
 
 **Why:** 2026-10-04 in TicketProcessing, I bulk-edited 25 Antigravity `.md` files (email drafts and reports) along with the `.txt` drafts; the user said "please dont change old md files" and I had to reverse every substitution by hand (the files were untracked, so there was no git copy).
 
-**How to apply:** Before any bulk `sed`/regex edit, list the target files and exclude `*.md` unless the user named them. Never bulk-edit untracked files you didn't create without a backup. Related: [[project_ticket_processing]].
+**How to apply:** Before any bulk `sed`/regex edit, list the target files and exclude `*.md` unless the user named them. Never bulk-edit untracked files you didn't create without a backup. Related: [[project-ticketprocessing]].

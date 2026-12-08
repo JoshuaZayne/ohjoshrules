@@ -29,4 +29,4 @@ Note: you must be registered as the Primary Account Holder (PAH) to retrieve an 
 
 **Port center:** 877-778-2106
 
-Relevant to [[project_cc_spend_analysis]] if any of the 6 T-Mobile lines get dropped/ported away as part of the line-reduction discussion (2 lines under active EIP financing — see the Phone Bills analysis).
+Relevant to [[project-cc-spend]] if any of the 6 T-Mobile lines get dropped/ported away as part of the line-reduction discussion (2 lines under active EIP financing — see the Phone Bills analysis).

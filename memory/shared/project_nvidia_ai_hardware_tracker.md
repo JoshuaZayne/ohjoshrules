@@ -10,7 +10,7 @@ metadata:
 Repo `F:\GitHub Repos\NvidiaAIHardwareTracker` (GitHub: JoshuaZayne/NvidiaAIHardwareTracker, PRIVATE, pushed 2026-09-28). Built 2026-09-27 as "the Ram 3500 + trailers code, but for NVIDIA DGX Spark / GX10 (GB10 chip) and RTX PRO 6000".
 
 - `compare_hardware.py` = trailer-comparison pattern (DumpTruckBusinessBuildout): every option evaluated against the user's own models + owned RX 7900 XTX; data in `data/*.csv` with price confidence labels; speeds labeled measured / same_silicon / estimated (bandwidth ceiling x efficiency calibrated per family, spilled runs excluded).
-- `track_prices.py` = UsedCarPriceTracker pattern: `snapshots/<item>/YYYY-MM-DD.txt` (`CONDITION | $PRICE | SELLER | URL`) -> `prices.db`; `analyze`, `alerts` vs `watchlist.json` targets ("Beat My Offer" idea from [[project_ram_megacab_scraper]]).
+- `track_prices.py` = UsedCarPriceTracker pattern: `snapshots/<item>/YYYY-MM-DD.txt` (`CONDITION | $PRICE | SELLER | URL`) -> `prices.db`; `analyze`, `alerts` vs `watchlist.json` targets ("Beat My Offer" idea from [[project-ram3500-truck]]).
 - Key facts: all 8 GB10 boxes identical (128 GB, 273 GB/s); gpt-oss-120b decode 55 tok/s GB10 vs 215 RTX PRO 6000. 2026 memory shortage: Spark $3,999 -> $4,699 (2026-02-23); RTX PRO 6000 $8,565 -> $16,000.
 - MSI store + camelcamelcamel 403 WebFetch; many seed prices are search-summary (reported_secondhand) and need re-checking.
 - Context-headroom constant is 2 GB on purpose: 6 GB wrongly marked Gemma 4 31B as not fitting the 7900 XTX (it does). See [[project_local_llm_coding_setup]].

@@ -10,7 +10,7 @@ metadata:
 
 **Summary moved from the memory index (2026-11-08):** TrailerDealsScraper repo (sibling of the Ram scraper): nationwide gooseneck + bumper-pull trailers, 25-35 ft, 12k-30k GVWR, ranked vs fair value; TrailerTrader open JSON API is the backbone (~31 calls for the whole US), API-call ledger + TTL cache + caps
 
-Built 2026-09-24 at `~/repos/TrailerDealsScraper` (sibling of [[project_ram_megacab_scraper]]; same 3-container Docker isolation, cascade fast>api>human>unlocker, bandit, method cache, url_health). Run with `GET-TRAILERS.bat`, output `output/trailers/latest/trailers.xlsx`. Roadmap: `CodeMapping_Brain/content/roadmaps/2026-09-24_013139_trailer-deals-scraper.md`.
+Built 2026-09-24 at `~/repos/TrailerDealsScraper` (sibling of [[project-ram3500-truck]]; same 3-container Docker isolation, cascade fast>api>human>unlocker, bandit, method cache, url_health). Run with `GET-TRAILERS.bat`, output `output/trailers/latest/trailers.xlsx`. Roadmap: `CodeMapping_Brain/content/roadmaps/2026-09-24_013139_trailer-deals-scraper.md`.
 
 Key facts (measured live, not guessed):
 - TrailerTrader `https://backend.trailertrader.com/api/inventory` is open (no key), filters gvwr_min/max, length_min/max, pull_type server-side, per_page cap 350, valid sort only -createdAt / price / -price (bad sort returns HTML 200), state filter is `location=<Full State Name>` (`region=` is ignored), rate limit X-RateLimit-Limit 100. Records never carry `gvwr`; the band a row is returned in IS its GVWR. Records with no structured length (about half) are dropped by the length filter, so the plan sweeps GVWR bands with NO length filter (9 bands, ~31 calls total, ~8.6k rows) plus 2 recall sweeps (no GVWR filter).

@@ -18,7 +18,7 @@ On 2026-11-25 (~15:01 to 15:14 MST) DimaskusPC was briefly compromised. The user
 
 **Still owed by the USER (standing):**
 1. From a CLEAN device: change email, brokerage (IBKR/Schwab), bank passwords; "sign out all sessions"; enable 2FA; call IBKR/Schwab fraud lines (window 15:01-15:14 MST).
-2. **Rotate all broker/service API keys and `.env` secrets** on this machine: reading leaves no trace, so treat plaintext creds as potentially exfiltrated. [[project_brokers_schwab]] [[project_rusttos]]
+2. **Rotate all broker/service API keys and `.env` secrets** on this machine: reading leaves no trace, so treat plaintext creds as potentially exfiltrated. [[project-brokers-schwab-suite]] [[project_rusttos]]
 3. Expect follow-up social engineering (fake "support"/"bank" calls/emails). Verify via official numbers only.
 4. Gold standard for a hands-on-keyboard RAT is a full Windows reimage; until then treat the machine as not-fully-trusted for sensitive logins.
 

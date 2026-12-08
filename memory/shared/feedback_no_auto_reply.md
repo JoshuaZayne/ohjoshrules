@@ -19,4 +19,4 @@ On 2026-11-07, while I was building automatic reply classification for the Highl
 2. Any reply I write goes to Drafts and is opened for the user; send only when the user says "send" for that specific message.
 3. "Draft replies" means drafts, not sends.
 
-Related: [[project_attorney_outreach_responses]], [[feedback_outlook_drafts_recipe]].
+Related: [[project-thicket-hill-highland-dispute]], [[feedback_outlook_drafts_recipe]].

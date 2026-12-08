@@ -18,4 +18,4 @@ For dispute or demand letters (first used on the Side By Side Share ATV claim, 2
 5. Fight for every legitimate dollar (he pushed back hard when I suggested dropping smaller claims), but never state a fact the records do not support; word claims so they survive a check of the evidence.
 
 **Why:** he wants letters that could stand up in court and pressure the other side to pay.
-**How to apply:** use this structure by default for any claim, dispute or demand letter. Related: [[project_atv_rollover_claim]], [[feedback_no_dashes]].
+**How to apply:** use this structure by default for any claim, dispute or demand letter. Related: [[project-ticketprocessing]], [[feedback_no_dashes]].

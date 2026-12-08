@@ -33,4 +33,4 @@ metadata:
 6. LinkedIn has no API for a member's applied jobs; use the account data export.
 7. Phone and named contact are empty for online applications; optional `employer_contacts.csv`.
 
-See [[project_resume_builder]], [[reference_check_email_outlook_com]].
+See [[project_resume_builder]], [[reference-outlook-mail-access]].

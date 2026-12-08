@@ -53,7 +53,7 @@ the Schwab brokerage statements (`Yearly_and_monthly_spend_per_CC`, accounts
   ZN/ZB — exchange fee varies by exchange (Treasuries clear CBOT), so treat $1.60
   as indicative.
 
-**Schwab auth reuses the Brokers repo** (see [[project_brokers_schwab]]) — no second
+**Schwab auth reuses the Brokers repo** (see [[project-brokers-schwab-suite]]) — no second
 app needed. `schwab_client.py` loops candidate credential files: this repo's `.env`,
 then `Brokers/.env.secrets` (real values), then `Brokers/.env` (config + placeholders),
 matching Brokers' own load order. The loader **skips `${PLACEHOLDER}` values** or it
@@ -69,7 +69,7 @@ and the five things ibkrbox/chiaolun box calculators leave out).
 
 **`ratelock` command (added 2026-09-28, uncommitted at the time):** `boxspread/treasury/ratelock.py`
 sizes a SHORT ZN/ZB hedge for an unlocked mortgage (the Texas home, see
-[[project_thicket_hill_texas_home]]). Loan DV01 = PV of extra payments + payoff balance over
+[[project-thicket-hill-highland-dispute]]). Loan DV01 = PV of extra payments + payoff balance over
 `--horizon` (default 7y). Futures DV01 = proxy-CTD DV01 / CF. Initial margin = maintenance x 1.10.
 Stored maintenance ZN $2,062 / ZB $4,070 came from AMP Futures' table (CME and Schwab pages would
 not load), so always override with the thinkorswim figure via `--margin`. Market on 2026-09-28:

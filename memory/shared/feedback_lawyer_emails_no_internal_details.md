@@ -17,4 +17,4 @@ Emails written for the user to lawyers (or any outside party) carry only what th
 2. Before any email goes out, cut every sentence about our process; if a sentence would only matter to us, it does not go in.
 3. Strip script and tooling files (.js, report_site, analysis internals) from packages sent to counsel before drafting, not after a bounce.
 
-Related: [[feedback_no_auto_reply]], [[project_attorney_outreach_responses]].
+Related: [[feedback_no_auto_reply]], [[project-thicket-hill-highland-dispute]].

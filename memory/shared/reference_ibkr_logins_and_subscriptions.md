@@ -70,7 +70,7 @@ else is treated as real money and can never place an order, so a live-only setup
 place to prove an order path.
 
 Related: [[project_rusttos]], [[project_rusttos_state_2026-11-22]], [[reference-ibkr-futures-symbols]],
-[[reference-rusttos-backups-and-data-jobs]], [[project_brokers_schwab]].
+[[reference-rusttos-backups-and-data-jobs]], [[project-brokers-schwab-suite]].
 
 
 ## IB Gateway automatic login, built 2026-11-22: what works and what CANNOT

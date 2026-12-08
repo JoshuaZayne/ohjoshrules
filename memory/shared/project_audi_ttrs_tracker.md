@@ -16,4 +16,4 @@ metadata:
 
 **Findings (2026-08-02 baseline, n=7 — TT RS is scarce nationwide):** median $73,894 ($53k-$104k); **price~mileage -0.71, ~ -$650 per 1,000 mi (~-$6.5k/10k)** = mileage-dominated, the low-mileage-collectible premium. Trend needs a 2nd snapshot. Hedonic year/mileage split is preliminary at small n (year/mileage collinear).
 
-**Open:** push to GitHub (offered), and/or schedule the weekly gather. Reuses the econometric approach from [[project_ram_megacab_scraper]]'s `scripts/trees/econometrics.py`.
+**Open:** push to GitHub (offered), and/or schedule the weekly gather. Reuses the econometric approach from [[project-ram3500-truck]]'s `scripts/trees/econometrics.py`.
