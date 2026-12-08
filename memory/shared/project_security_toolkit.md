@@ -42,7 +42,7 @@ Origin session: 24d3d1c5-abfb-434b-8d74-d3e7302d426f
 Modified: 2026-12-08T00:11:17.639Z
 
 Built 2026-12-07 because the owner is buying a USED computer that should have an RTX 5080 and fears a scam.
-Repo F:\GitHub Repos\DimaskusSecurityToolkit_AnyComputer, branch hardware-verification-2026-12-06, COMMITTED and PUSHED 2026-12-07 18:43 MST as 1fbf080 (owner asked)
+Repo F:\GitHub Repos\DimaskusSecurityToolkit_AnyComputer, branch hardware-verification-2026-12-06, COMMITTED and PUSHED 2026-12-07 18:43 MST as 1fbf080, MERGED into master (merge 5ee1c08, pushed, owner asked)
 (owner decides). Roadmap: CodeMapping_Brain/content/roadmaps/2026-12-07_042024_security-toolkit-full-stress-test-kit.md.
 
 1. stress_test/ (Rust, wgpu 30.0.1 pinned to RustTOS's vetted versions, build --offline):
@@ -157,11 +157,11 @@ Findings worth knowing next time:
 
 ## project_hardware_verification_tool
 
-Summary: Hardware verification (true specs, spoofing) in DimaskusSecurityToolkit_AnyComputer; any OS; USB stick D:\HardwareVerification; pushed, not merged
+Summary: Hardware verification (true specs, spoofing) in DimaskusSecurityToolkit_AnyComputer; any OS; USB stick D:\HardwareVerification; merged into master 2026-12-07 (5ee1c08)
 Origin session: 1b7f20a7-4558-49b0-bbb3-bdc98193e9b8
 Modified: 2026-12-06T20:37:16.904Z
 
-Built 2026-12-06 in F:\GitHub Repos\DimaskusSecurityToolkit_AnyComputer. Pushed 2026-12-06 to the PRIVATE repo github.com/JoshuaZayne/DimaskusSecurityToolkit_AnyComputer (created that day; it never existed before), branch hardware-verification-2026-12-06 (c6074c4, 0b63284). NOT merged into master: owner decides.
+Built 2026-12-06 in F:\GitHub Repos\DimaskusSecurityToolkit_AnyComputer. Pushed 2026-12-06 to the PRIVATE repo github.com/JoshuaZayne/DimaskusSecurityToolkit_AnyComputer (created that day; it never existed before), branch hardware-verification-2026-12-06 (c6074c4, 0b63284). Merged into master 2026-12-07 as 5ee1c08 (the repo's main line is named master; GitHub's default branch was still set to the feature branch).
 
 1. Windows: scripts/Invoke-HardwareVerification.ps1, launcher launchers/VERIFY_HARDWARE.bat (installed as "19 Verify this computer's hardware"), self test scripts/Test-HardwareVerification.ps1 (-IncludeNative).
 2. Other systems: linux/hardware_verification.py via linux/run_hardware_verification.sh; self test linux/test_hardware_verification.py.
