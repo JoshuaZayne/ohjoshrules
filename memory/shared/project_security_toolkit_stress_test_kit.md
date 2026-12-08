@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 24d3d1c5-abfb-434b-8d74-d3e7302d426f
-  modified: 2026-12-07T18:33:04.402Z
+  modified: 2026-12-08T00:11:17.639Z
 ---
 
 Built 2026-12-07 because the owner is buying a USED computer that should have an RTX 5080 and fears a scam.
@@ -37,8 +37,10 @@ Repo F:\GitHub Repos\DimaskusSecurityToolkit_AnyComputer, branch hardware-verifi
    INF lists DEV_2C02) and Install-NvidiaDriverIfMissing.ps1 (pnputil, only when an NVIDIA card has no NVIDIA driver)
    run before the timed test; on G:. Blank drive: linux_test_stick\ boots Omarchy 4.6.0 x86 "Try" mode (Space at
    welcome) + TESTKIT exFAT partition with linux\run_three_minute_test.sh and the Linux stress binary (built in WSL).
-   Stick NOT written yet: owner's 32 GB stick, back its files up to C:\Users\ohjos\Archive with hash check first, then
-   step3_prepare_test_stick.bat. Roadmap 2026-12-07_101946_computer-test-kit-blank-computer-nvidia-driver-and-omarchy-stick.md.
+   The "32 GB stick" is a second GoPro microSD in the owner's carry-along USB card reader (shows as disk 4 / G:,
+   same as the kit card): its 179 files (29.77 GB) were moved with SHA-256 checks to
+   C:\Users\ohjos\Videos\GoPro_32GB_card_2026-12-07_164742 (receipt in C:\Users\ohjos\Machine, 0 failed, 17:10 MST).
+   Write it with linux_test_stick\step3_prepare_test_card_in_reader.bat (allows disk 4 only at 40 GB or less). Roadmap 2026-12-07_101946_computer-test-kit-blank-computer-nvidia-driver-and-omarchy-stick.md.
 
 **Design lesson:** a recurrence a = a*m + c with |m| < 1 converges, which washes out wrong answers; half the
 accumulators use m = -1 (never settles) so a single error persists to the final check.
