@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: f01a6874-9ac4-4d6d-ad67-62fd9e55879b
-  modified: 2026-12-04T16:46:06.701Z
+  modified: 2026-12-08T18:06:47.529Z
 ---
 
 On 2026-11-11 about 01:32 MST the user said in session ohjos-1c: "I stopped everything so you can control how all the merges, branches, agents finish and tie everything to your plan. I want you driving this build ... manage how they get merged on to main". The coordinator ohjos-aa stopped writing the round at 01:34 MST and handed over (file `F:\GitHub Repos\RustTOS_agents\HANDOFF_round_k_2026-11-11_011059.md`).
@@ -43,5 +43,13 @@ twice in rusttos-chart test programs; run `cargo test -j 6 --no-run --workspace`
 branch like telegram-formats (every send must use `framed_send!`) is merged, sends written later on other branches
 fail `no_send_leaves_this_crate_without_its_frame`; frame them and add rows to SEND_SITES and docs/telegram_messages.md.
 Still open: verify-pnl pair, levels-freshness, armed-orders, ironbeam-link, chart-redesign (37 branches inside it).
+
+**Update 2026-12-06:** round bp landed (tag main-2026-12-06-bp); round bo installed by hand (receipt
+`C:\Users\ohjos\Machine\install_round_bo_2026-12-06_165030.txt`). Feed watchdog, gateway clock, alert watch and the IBKR
+recorder are NOT supervisor programs: they start from the HKCU Run list, so restart them with their exact Run command via
+Win32_Process Create. The IBKR recorder refuses to start while Windows AC sleep is on (set to 30 min by the "AMD Ryzen
+Balanced" plan); `RUSTTOS_ALLOW_SLEEP=1` overrides. Under 100% CPU the old supervisor started second copies of its
+programs (326 client id clashes). Keep heavy builds off while installing. Full record:
+`docs/worklog/2026-12-08_110420_session_rounds_bm_bo_bp_install_watchdogs.md` on branch agent/session-log-2026-12-08.
 
 Related: [[project_rusttos]].
