@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 030adbe3-54de-4de0-b8e4-959637b22e49
-  modified: 2026-12-09T22:09:19.077Z
+  modified: 2026-12-09T23:04:06.865Z
 ---
 
 Owner, 2026-12-09 about 13:35 MST: "doesnt seem like my quant pivot message are working, why? via telegram, also
@@ -24,7 +24,11 @@ texts stop, check which computer runs the program first.
    summary a minute after each UTC clock hour (`depth_hour_summary.rs`, on `depth_stats::depth_hour_stats`;
    `--no-hour-summary` turns it off); the pivot alerts watch `depth_capture_month` (March 2027 from 2026-11-29), not
    the expiring front month.
-3. `rusttos-install` refuses a commit with no green round in `RustTOS_agents/rounds/ledger.jsonl`; round bx (by
-   hand, 4 jobs) was started 15:08 MST to land it, then install from main.
+3. `rusttos-install` refuses a commit with no green round in `RustTOS_agents/rounds/ledger.jsonl` (pass
+   `--ledger-dir "F:/GitHub Repos/RustTOS_agents"` and `--target-dir` on C:; it builds with all cores, no -j). Round bx
+   (by hand, 4 jobs, ledger lines written by hand like round bw) LANDED main 68b51568, tag `main-2026-12-09-bx`,
+   15:52 MST (72,515 planned, 72,493 passed, 0 failed). Both programs INSTALLED 15:56 MST through rusttos-install
+   (backups in `data/bin/backup/*_68b5156827a3_before_2026-12-09_155304.exe`). Verified: first Pivot text 16:00:11
+   MST (6MH27 1 min L12), first hourly summary 16:01:04 MST.
 
 Related: [[project_rusttos]], [[project-rusttos-level2-devices-roadmap]], [[project-rusttos-deep-history]].
