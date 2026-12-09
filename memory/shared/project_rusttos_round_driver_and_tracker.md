@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: f01a6874-9ac4-4d6d-ad67-62fd9e55879b
-  modified: 2026-12-08T18:06:47.529Z
+  modified: 2026-12-09T08:41:31.068Z
 ---
 
 On 2026-11-11 about 01:32 MST the user said in session ohjos-1c: "I stopped everything so you can control how all the merges, branches, agents finish and tie everything to your plan. I want you driving this build ... manage how they get merged on to main". The coordinator ohjos-aa stopped writing the round at 01:34 MST and handed over (file `F:\GitHub Repos\RustTOS_agents\HANDOFF_round_k_2026-11-11_011059.md`).
@@ -51,5 +51,14 @@ Win32_Process Create. The IBKR recorder refuses to start while Windows AC sleep 
 Balanced" plan); `RUSTTOS_ALLOW_SLEEP=1` overrides. Under 100% CPU the old supervisor started second copies of its
 programs (326 client id clashes). Keep heavy builds off while installing. Full record:
 `docs/worklog/2026-12-08_110420_session_rounds_bm_bo_bp_install_watchdogs.md` on branch agent/session-log-2026-12-08.
+
+**Update 2026-12-09:** round bw landed agent/watchdogs (tag main-2026-12-09-bw, main 01222f3c) and
+`rusttos-watchdogs` was installed as supervisor entry "watchdogs" (receipt
+`C:\Users\ohjos\Machine\install_round_bw_watchdogs_2026-12-09_013057.txt`). Lessons: the supervisor's live table is
+`data\config\supervisor.json` and it reloads on change (save a dated copy first; `json.dumps(indent=2)` plus a newline
+keeps its layout); F: over 85 percent full, so round worktrees and build folders go on C:; the alerts crate's frame
+test counts every `.send(` (even an mpsc channel) as a phone send, so name such a function in `UNFRAMED_ALLOWED`;
+Git Bash `sed` strips CRLF from .bat files, copy launchers with byte-exact Python. Round worklogs ride on their own
+branch (agent/round-bw-worklog) to a later round.
 
 Related: [[project_rusttos]].
