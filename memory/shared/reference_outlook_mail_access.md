@@ -56,3 +56,5 @@ The user's real personal mail is in **Microsoft/Outlook.com accounts**: `joshua.
 5. **Search fast**: filter by date range + keyword on Subject/Sender; do NOT iterate `.Items` one-by-one over thousands of messages (slow, may background-timeout). HTMLBody saved to .html then Edge headless `--print-to-pdf` makes clean PDF receipts.
 
 Used for [[project_travel_expenses_may2026]].
+
+**Learned 2026-12-09 (read only Graph search that cannot hang):** the DPAPI refresh token (SecureString file, read with ConvertTo-SecureString, NOT ProtectedData.Unprotect) refuses scope Mail.Read (AADSTS70000) but accepts `Mail.ReadWrite`. A refresh only script (no device code fallback, Invoke-RestMethod -TimeoutSec) with `$search="term"` per term worked; pass terms as one pipe separated string because `powershell -File` does not pass arrays. The Gmail MCP connector is still oliviamzayne@gmail.com (not the user's mail).
