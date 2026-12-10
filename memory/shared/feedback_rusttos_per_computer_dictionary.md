@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 030adbe3-54de-4de0-b8e4-959637b22e49
-  modified: 2026-12-10T15:59:46.968Z
+  modified: 2026-12-10T20:30:56.129Z
 ---
 
 Owner, 2026-12-10 about 09:00 MST (while the hourly touch tables and the 15:00 data receipt were being built):
@@ -18,7 +18,10 @@ run what. Only `message_frame::this_computer()` (the host name) exists.
 
 **How to apply:** when adding or moving a program, job or phone sender in RustTOS, put it in one per computer
 dictionary (computer name to the programs, jobs and IBKR client ids it runs; desktop DimaskusPC, laptop ZayneSurface11,
-Pi) and have code look itself up there instead of assuming. As of 2026-12-10 the dictionary is NOT built yet: the
-form was put to the owner with the go live question for branch agent/hourly-touch-table. Related:
+Pi) and have code look itself up there instead of assuming. BUILT 2026-12-10 (owner chose "All of the above":
+programs and jobs, client ids, paths): `rusttos_core::computer_dictionary`, file `<data>/config/computers.json` (in the
+data folder because the repo may not name outside folders), command `rusttos-computers [--all]`, D1544, landed in
+round bz (main 8047f24c). The pivot alerts stand by when it gives pivot-alerts to another computer (that build is not
+yet installed on the desktop). The laptop's page comes from worklogs only: fill in its folders when it answers. Related:
 [[project-rusttos-pivot-alerts-desktop]], [[Cross-device path handling preference]] (the older Python device_paths.py
 loop for paths), [[feedback-one-worktree-per-session]].
