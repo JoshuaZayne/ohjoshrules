@@ -35,6 +35,7 @@ import json
 import os
 import platform
 import shutil
+import signal
 import subprocess
 import sys
 from pathlib import Path
@@ -147,15 +148,109 @@ def claude_memory_dir() -> Path:
 # Git helpers
 # ---------------------------------------------------------------------------
 
-def git(*args, check=True, capture=False):
-    """Run a git command in the repo root."""
-    result = subprocess.run(
-        ["git", "-C", str(REPO_ROOT), *args],
-        check=check,
+# How long one git command may run, in seconds, before this script stops waiting for it and stops it.
+# WHY THIS EXISTS: on 2026-11-23 a "git push" started at 06:56 and was still sitting there more than two hours
+# later, because the helper program git starts to fetch the GitHub login could not start. Nothing in this script
+# had a time limit, so the hourly task stayed "Running" and no later sync could happen. A push or pull of a few
+# small text files that has not finished in two minutes is not slow, it is stuck.
+GIT_TIMEOUT_SECONDS = 120
+
+# How long to wait, in seconds, for a stopped git command to finish going away before giving up on it.
+STOP_WAIT_SECONDS = 10
+
+# The exit code reported for a git command that ran out of time (the same number the Unix "timeout" tool uses).
+TIMED_OUT_EXIT_CODE = 124
+
+
+def stop_process_tree(process_id):
+    """Stop one process AND every process it started.
+
+    WHY THIS MATTERS: git does its network work in helper programs it starts itself (git-remote-https, and a
+    small shell for the login). Stopping only git leaves those helpers running forever with nobody waiting for
+    them, which is exactly the pile of leftover processes found on 2026-11-23. So the whole family is stopped.
+
+    HOW:
+    1. On Windows, "taskkill /F /T" stops the process and its whole tree of children.
+    2. Everywhere else, the process was started as the leader of its own group, so the whole group is stopped.
+    3. This call itself has a time limit, and any failure is swallowed, because this is clean up: it must
+       never be the thing that hangs or crashes the script.
+    """
+    try:
+        if os.name == "nt":
+            subprocess.run(
+                ["taskkill", "/F", "/T", "/PID", str(process_id)],
+                capture_output=True,
+                timeout=30,
+                check=False,
+            )
+        else:
+            os.killpg(process_id, signal.SIGKILL)
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+
+def run_with_time_limit(command, check=True, capture=False, time_limit_seconds=GIT_TIMEOUT_SECONDS, environment=None):
+    """Run any command with a time limit, and stop it and everything it started if it runs out of time.
+
+    WHAT IT DOES:
+    1. Starts the command as the head of its own process group, so the whole family can be stopped together.
+    2. Gives it no keyboard (stdin is closed), so it can never sit waiting for a person to type something in a
+       window nobody can see.
+    3. Waits at most time_limit_seconds. If the command has not finished, it prints what happened, stops the
+       command and everything the command started, and raises the same error type a failed command raises
+       (subprocess.CalledProcessError, with exit code 124), so every caller that already handles a failed
+       command handles a stuck one too.
+
+    A command that runs out of time ALWAYS raises, even with check=False, because there is no result to hand
+    back: the command never finished.
+
+    This is separate from git() so that the stopping can be tested with a harmless stuck program.
+    """
+    pipe = subprocess.PIPE if capture else None
+    if os.name == "nt":
+        group_options = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP}
+    else:
+        group_options = {"start_new_session": True}
+    process = subprocess.Popen(
+        command,
         text=True,
-        capture_output=capture,
+        stdin=subprocess.DEVNULL,
+        stdout=pipe,
+        stderr=pipe,
+        env=environment,
+        **group_options,
     )
+    try:
+        standard_output, standard_error = process.communicate(timeout=time_limit_seconds)
+    except subprocess.TimeoutExpired:
+        print(
+            f"[sync] STOPPED: '{' '.join(str(part) for part in command)}' did not finish in "
+            f"{time_limit_seconds} seconds. Stopping it and everything it started. "
+            "Nothing was lost: the next run tries again."
+        )
+        stop_process_tree(process.pid)
+        try:
+            process.communicate(timeout=STOP_WAIT_SECONDS)
+        except subprocess.TimeoutExpired:
+            # The stopped command has not finished going away (a helper may still hold its output open).
+            # This script still stops waiting here: being stuck forever is the fault being fixed.
+            pass
+        raise subprocess.CalledProcessError(TIMED_OUT_EXIT_CODE, command)
+    result = subprocess.CompletedProcess(command, process.returncode, standard_output, standard_error)
+    if check and process.returncode != 0:
+        raise subprocess.CalledProcessError(process.returncode, command, standard_output, standard_error)
     return result
+
+
+def git(*args, check=True, capture=False):
+    """Run a git command in the repo root, under the time limit of run_with_time_limit.
+
+    GIT_TERMINAL_PROMPT=0 tells git never to ask for a user name or password on a terminal. This script runs
+    hidden from a scheduled task, so a question on a terminal is a question nobody will ever answer.
+    """
+    command = ["git", "-C", str(REPO_ROOT), *args]
+    environment = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+    return run_with_time_limit(command, check=check, capture=capture, environment=environment)
 
 
 def _current_branch() -> str:
