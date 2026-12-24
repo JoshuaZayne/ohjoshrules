@@ -13,6 +13,24 @@ Facts were read on the two computers on 2026-12-24 between 01:50 and 09:54 MST; 
 **Why:** the owner asked for a detailed list because the computer is about to restart.
 **How to apply:** work from the top. Related: [[project-rusttos-recorder-ownership]], [[feedback_no_data_deletion]].
 
+## 0. START HERE after the restart (written 2026-12-24 about 10:20 MST)
+
+1. State: `agent/recorder-ownership` at `ba22fdc9`, pushed. It has main (`dc22f072`) merged in and MAC and IPv6 checks per computer
+   (D1743, owner asked 2026-12-24). It is WORK IN PROGRESS: DO NOT INSTALL until item 2 is done.
+2. [ ] Last test run, six crates: 12,723 passed, 3 failed, cut off by the restart. Fix or explain:
+   `data_folder_joins::tests::the_real_repository_holds_its_recorded_count`, `windows_only_calls_stay_in_the_platform_module`,
+   `chart_variants_do_not_drift_further_apart` (this one compares origin/main with agent/chart-redesign and failed before).
+   Whether the first two come from main or from this branch is not known yet. Output: `mt.txt` in the folder of item 5.1.
+3. [ ] Then rerun the six crates' tests, clippy and `repo-tools check-all` (not run on the merged code), and commit.
+4. [ ] The release build in `C:/Users/ohjos/RustTOS_targets/recorder-ownership/release` was made at about 10:16 MST from this code;
+   build again after any fix. Then section 2 (desktop), then the same programs on ZayneSurface11 (it has `bc282a68`, without D1743).
+5. [ ] Before the install, compare again with main and with what is in `data/bin`: another session installs there too (09:18 MST today).
+6. [x] `.env` of both computers: `RUSTTOS_COMPUTER_MACS` and `RUSTTOS_COMPUTER_IPV6` added, dated copies beside them.
+7. [ ] Ollama: the owner sets the model location to `C:\OllamaModels` in the Ollama app's Settings (the app's own setting wins over
+   `OLLAMA_MODELS`). All 44 files were copied and verified. When its 5 models show from C:, the OWNER deletes `F:\OllamaModels`
+   (33 GB); a guard refuses that deletion here. The two build folders are deleted: F: has 132 GB free.
+8. [ ] ZayneSurface11 as standby: wait for the owner's word that its IB Gateway takes over.
+
 ## 1. The restart of DimaskusPC
 
 1. [ ] Best after the FX close. Today is an early close: 12:45 Central (11:45 MST) by most third party calendars; one says 13:45 Central.
@@ -29,9 +47,9 @@ Facts were read on the two computers on 2026-12-24 between 01:50 and 09:54 MST; 
 Approved for the break of 2026-12-24, 15:00 to 16:00 MST. With the early close the market should be shut by then; do it only when
 no new Level 2 rows are arriving. If that day is missed, ask again before using another time.
 
-1. [ ] Branch `agent/recorder-ownership`, commit `404cac59` (D1740, D1741, D1742), pushed, worktree
+1. [ ] Branch `agent/recorder-ownership`, commit: see section 0 (D1740 to D1743), pushed, worktree
    `C:\Users\ohjos\RustTOS_agents\recorder-ownership`. Build release there with
-   `CARGO_TARGET_DIR=C:/Users/ohjos/RustTOS_targets/recorder-ownership`. No release build for this computer exists yet.
+   `CARGO_TARGET_DIR=C:/Users/ohjos/RustTOS_targets/recorder-ownership`. See section 0 for the release build.
 2. [ ] Before swapping, find which commit each installed program came from: some were built from other branches
    (`agent/armed-orders` for example), and a build from this branch must not take features away.
 3. [ ] Programs to swap in `F:\GitHub Repos\RustTOS\data\bin`: supervisor, recorder-board (new), ibkr-depth-rotation, depth-watch,
@@ -50,7 +68,8 @@ ZayneSurface11 has had these programs since 2026-12-24 01:58 MST.
 
 ## 3. Space on F: (97 percent full, 33 GB free of 953; C: has 1,204 GB free)
 
-The owner said yes to LOOKING and wants the list before anything is moved. Nothing has been moved. Ask for a yes per line.
+Lines 1, 2 and 4 were approved on 2026-12-24 and started about 10:00 MST. If F: still has them, the work was cut off: go on with it.
+The models go to `C:\OllamaModels`; delete the F: copy only after every file is checked and `OLLAMA_MODELS` (user) points to C:.
 
 1. [ ] `F:\RustTOS_work\target`: 93 GB, build output, newest 2026-12-21. Can be made again by a build. Best first step.
 2. [ ] `F:\OllamaModels`: 33 GB, local AI models, newest 2026-10-11. Move to C: and point `OLLAMA_MODELS` there. Ollama starts at sign in.
@@ -85,9 +104,9 @@ The owner said yes to LOOKING and wants the list before anything is moved. Nothi
 
 ## 6. Questions the owner has not answered
 
-1. [ ] Should ZayneSurface11 be the standby after the desktop install? Yes means releasing its `depth-focus` and signing in to its
-   IB Gateway; two Gateways on one IBKR login knocked each other off on 2026-12-23.
-2. [ ] Which lines of section 3 may be moved or deleted?
+1. [x] ZayneSurface11 becomes the standby: YES (owner, 2026-12-24). WAIT for the owner to say when IB Gateway takes over on the laptop;
+   only then release its `depth-focus`. Two Gateways on one IBKR login knocked each other off on 2026-12-23, so check for that.
+2. [x] Section 3: the owner said yes to deleting lines 1 and 4 and moving line 2 to C: (2026-12-24). Line 3 has no yes.
 
 ## 7. Done on 2026-12-24
 

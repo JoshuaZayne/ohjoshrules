@@ -10,3 +10,5 @@ The laptop's `depth-focus` is held and its IB Gateway closed (owner approved), s
 
 **Why:** two IB Gateways on one IBKR login knocked each other off on 2026-12-23; the owner said to install on the laptop first and never risk the computer that is recording.
 **How to apply:** install on the desktop only with the owner's word, in the 15:00 to 16:00 MST break: the supervisor, recorder-board, depth-rotation and every program that sends texts, the laptop's `data/settings/recorder_peer_key.txt`, and `records_level2`, `ssh_alias` SurfacePro and `lan_address` in `computers.json`. Working SSH aliases: `SurfacePro` (to the laptop), `dimaskuspc` (to the desktop). Never run `cargo fmt --all` in RustTOS: it rewrites 1,666 files. See [[project-rusttos-level2-devices-roadmap]].
+
+State since 2026-12-24 10:20 MST: see [[project-rusttos-todo-2026-12-24]].
